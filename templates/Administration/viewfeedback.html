@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobStress | Feedback & Rating</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #E8EDF7;
+            color: #253858;
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 230px;
+            background: linear-gradient(180deg, #253858, #354d78);
+            padding: 25px 18px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 10px 30px;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #6386e8, #9274dc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            color: #aab8d3;
+            letter-spacing: 1.5px;
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            color: #d2dced;
+            text-decoration: none;
+            font-size: 12px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.16);
+            color: white;
+        }
+
+        .sidebar-menu a.active {
+            border-left: 3px solid #8eabff;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 30px 35px;
+            min-width: 0;
+        }
+
+        /* Topbar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h2 {
+            font-size: 23px;
+            font-weight: 600;
+            color: #253858;
+        }
+
+        .page-heading p {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 5px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #526FCB, #725CC5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .profile-info h4 {
+            font-size: 12px;
+            color: #253858;
+        }
+
+        .profile-info p {
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* Statistics */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: #F4F1FA;
+            padding: 20px;
+            border-radius: 13px;
+            border: 1px solid #D9DFEC;
+            box-shadow: 0 5px 18px rgba(37, 56, 88, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .blue {
+            background: #DCE6FC;
+        }
+
+        .green {
+            background: #DDF3E9;
+        }
+
+        .purple {
+            background: #EAE0FA;
+        }
+
+        .stat-info h3 {
+            font-size: 22px;
+            color: #253858;
+        }
+
+        .stat-info p {
+            font-size: 11px;
+            color: #8995aa;
+        }
+
+        /* Feedback Section */
+        .feedback-section {
+            background: #F4F1FA;
+            border: 1px solid #D9DFEC;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 5px 18px rgba(37, 56, 88, 0.04);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 15px;
+        }
+
+        .section-header h3 {
+            font-size: 16px;
+            color: #253858;
+        }
+
+        .section-header p {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 4px;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input,
+        .rating-filter {
+            padding: 10px 13px;
+            border: 1px solid #D2DAE9;
+            border-radius: 7px;
+            outline: none;
+            background: white;
+            font-size: 11px;
+        }
+
+        .search-box input {
+            width: 220px;
+        }
+
+        .rating-filter {
+            cursor: pointer;
+        }
+
+        .search-box input:focus,
+        .rating-filter:focus {
+            border-color: #526FCB;
+        }
+
+        /* Table */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #E8EDF7;
+        }
+
+        th {
+            padding: 14px 12px;
+            text-align: left;
+            font-size: 11px;
+            color: #52617c;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #E4E8F0;
+            font-size: 11px;
+            color: #64728a;
+        }
+
+        tbody tr:hover {
+            background: #F0EFF8;
+        }
+
+        /* Star Rating */
+        .stars {
+            color: #F2B544;
+            font-size: 17px;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .rating-number {
+            font-size: 11px;
+            color: #8995aa;
+            margin-left: 5px;
+        }
+
+        /* Feedback Description */
+        .feedback-text {
+            max-width: 200px;
+            min-width: 100px;
+            white-space: normal;
+            line-height: 1.7;
+        }
+
+        /* Rating Badge */
+        .rating-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            background: #DDF3E9;
+            color: #27835B;
+        }
+
+        /* View Button */
+        .view-btn {
+            background: linear-gradient(135deg, #526FCB, #725CC5);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-size: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .view-btn:hover {
+            opacity: 0.85;
+        }
+
+        /* Feedback Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(37, 56, 88, 0.5);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: #F4F1FA;
+            width: 430px;
+            max-width: 100%;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(37, 56, 88, 0.2);
+        }
+
+        .modal-content h3 {
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .modal-content p {
+            font-size: 12px;
+            color: #64728a;
+            line-height: 1.8;
+            margin-top: 10px;
+        }
+
+        .modal-stars {
+            color: #F2B544;
+            font-size: 23px;
+            margin-top: 10px;
+        }
+
+        .close-btn {
+            display: block;
+            margin: 22px 0 0 auto;
+            padding: 9px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #526FCB;
+            color: white;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* Responsive */
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .main-content {
+                padding: 25px 20px;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .logo {
+                padding-bottom: 10px;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .sidebar-menu a {
+                margin: 0;
+                padding: 10px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filters {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .search-box input,
+            .rating-filter {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">✦</div>
+                JobStress
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <div class="sidebar-menu">
+
+                <a href="AdminHome">
+                    ▦ Dashboard
+                </a>
+
+                <a href="ViewManager">
+                    👨‍💼 View Manager
+                </a>
+
+                <a href="ViewEmploye">
+                    👥 View Employee
+                </a>
+
+                <a href="ComplaintView">
+                    📩 View Complaint
+                </a>
+
+                <a href="ViewFeedback" class="active">
+                    ⭐ View Feedback
+                </a>
+
+                <p class="menu-title">ACCOUNT</p>
+
+                <a href="/">
+                    ↪ Logout
+                </a>
+
+            </div>
+
+        </aside>
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <div class="topbar">
+
+                <div class="page-heading">
+                    <h2>Feedback & Rating</h2>
+                    <p>View employee feedback and ratings.</p>
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="profile-icon">A</div>
+
+                    <div class="profile-info">
+                        <h4>Administrator</h4>
+                        <p>Admin Panel</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">💬</div>
+
+                    <div class="stat-info">
+                        <h3 id="totalCount">5</h3>
+                        <p>Total Feedback</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">⭐</div>
+
+                    <div class="stat-info">
+                        <h3 id="averageRating">4.2</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">🌟</div>
+
+                    <div class="stat-info">
+                        <h3 id="fiveStarCount">2</h3>
+                        <p>5 Star Feedback</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Feedback Details -->
+            <div class="feedback-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Employee Feedback</h3>
+                        <p>Feedback and ratings submitted by employees</p>
+                    </div>
+
+                    <div class="filters">
+
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search feedback..."
+                                onkeyup="filterFeedback()">
+                        </div>
+
+                        <select class="rating-filter" id="ratingFilter" onchange="filterFeedback()">
+
+                            <option value="">All Ratings</option>
+                            <option value="5">5 Stars</option>
+                            <option value="4">4 Stars</option>
+                            <option value="3">3 Stars</option>
+                            <option value="2">2 Stars</option>
+                            <option value="1">1 Star</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table id="feedbackTable">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>EMPLOYEE NAME</th>
+                                <th>FEEDBACK</th>
+                                <th>Rating</th>
+                                <th>DATE</th>
+                                <th>ACTION</th>
+                            </tr>
+                       
+                            {% for i in Feedback %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ i.EmployeeID.Name }}</td>
+                                
+                                <td class="feedback-text">
+                                    {{i.feedback}}
+                                </td>
+                                <td data-rating="5">
+                                    {{i.Rating}}
+                                </td>
+                                <td>{{i.Date}}</td>
+                                <td>
+                                    <button class="view-btn" onclick="viewFeedback(this)">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                © 2026 JobStress. All rights reserved.
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- View Feedback Modal -->
+    <div class="modal" id="feedbackModal">
+
+        <div class="modal-content">
+
+            <h3>Feedback Details</h3>
+
+            <p><strong>Employee:</strong> <span id="modalName"></span></p>
+
+            <p><strong>Rating:</strong></p>
+
+            <div class="modal-stars" id="modalRating"></div>
+
+            <p><strong>Feedback:</strong></p>
+
+            <p id="modalFeedback"></p>
+
+            <p><strong>Date:</strong> <span id="modalDate"></span></p>
+
+            <button class="close-btn" onclick="closeFeedback()">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // View Feedback Details
+
+        function viewFeedback(button) {
+
+            let row = button.closest("tr");
+            let cells = row.querySelectorAll("td");
+
+            let rating = parseInt(cells[2].dataset.rating);
+
+            document.getElementById("modalName").textContent =
+                cells[1].textContent;
+
+            document.getElementById("modalRating").textContent =
+                "★".repeat(rating) + "☆".repeat(5 - rating);
+
+            document.getElementById("modalFeedback").textContent =
+                cells[3].textContent.trim();
+
+            document.getElementById("modalDate").textContent =
+                cells[4].textContent;
+
+            document.getElementById("feedbackModal").style.display = "flex";
+        }
+
+
+        // Close Modal
+
+        function closeFeedback() {
+
+            document.getElementById("feedbackModal").style.display = "none";
+
+        }
+
+
+        // Search and Rating Filter
+
+        function filterFeedback() {
+
+            let search = document.getElementById("searchInput")
+                .value.toLowerCase();
+
+            let ratingFilter = document.getElementById("ratingFilter").value;
+
+            let rows = document.querySelectorAll(
+                "#feedbackTable tbody tr"
+            );
+
+            rows.forEach(row => {
+
+                let text = row.innerText.toLowerCase();
+
+                let rating = row.cells[2].dataset.rating;
+
+                let matchesSearch = text.includes(search);
+
+                let matchesRating =
+                    ratingFilter === "" || rating === ratingFilter;
+
+                row.style.display =
+                    matchesSearch && matchesRating ? "" : "none";
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

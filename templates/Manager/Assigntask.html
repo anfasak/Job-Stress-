@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assign Tasks | Job Stree</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f5f7fc;
+            color: #1e293b;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 265px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: linear-gradient(180deg, #101d38 0%, #172b4d 100%);
+            padding: 25px 16px 18px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 12px 28px;
+            border-bottom: 1px solid rgba(255,255,255,0.09);
+            margin-bottom: 22px;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            color: white;
+        }
+
+        .logo-text h2 {
+            font-size: 19px;
+            color: white;
+        }
+
+        .logo-text p {
+            font-size: 9px;
+            color: #94a3b8;
+            letter-spacing: 1.5px;
+            margin-top: 3px;
+        }
+
+        .menu-title {
+            color: #8192ad;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            padding: 10px 13px;
+            margin-bottom: 7px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 14px;
+            color: #b8c6dc;
+            text-decoration: none;
+            font-size: 12px;
+            border-radius: 9px;
+            margin-bottom: 5px;
+            transition: 0.3s;
+        }
+
+        .sidebar a i {
+            width: 20px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.08);
+            color: white;
+        }
+
+        .sidebar a.active {
+            background: linear-gradient(90deg, #2563eb, #3478ed);
+            color: white;
+        }
+
+        .menu-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.08);
+            margin: 16px 8px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.09);
+        }
+
+        .sidebar-user {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px 10px;
+        }
+
+        .user-avatar {
+            width: 37px;
+            height: 37px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .user-info h4 {
+            font-size: 11px;
+            color: white;
+        }
+
+        .user-info p {
+            font-size: 9px;
+            color: #94a3b8;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 265px;
+            padding: 35px 40px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h2 {
+            font-size: 26px;
+            color: #172554;
+        }
+
+        .header p {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 7px;
+        }
+
+        .manager-badge {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            color: #5145df;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            background: linear-gradient(110deg, #5145df, #7965ef);
+            padding: 25px 30px;
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .welcome h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            font-size: 12px;
+            color: #e0e7ff;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px #00000005;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 11px;
+            font-size: 18px;
+        }
+
+        .purple {
+            background: #eeedff;
+            color: #6254e7;
+        }
+
+        .orange {
+            background: #fff1e6;
+            color: #f59e0b;
+        }
+
+        .green {
+            background: #e5f9ef;
+            color: #16a34a;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            margin-top: 15px;
+            color: #172554;
+        }
+
+        .stat-card p {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        /* CONTENT */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 22px;
+        }
+
+        .form-card,
+        .table-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px #00000005;
+        }
+
+        .card-heading {
+            margin-bottom: 25px;
+        }
+
+        .card-heading h3 {
+            font-size: 17px;
+            color: #172554;
+        }
+
+        .card-heading p {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 9px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 1px solid #e5eaf3;
+            background: #f8faff;
+            border-radius: 8px;
+            outline: none;
+            font-size: 12px;
+            color: #334155;
+            width: 100%;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #635bdb;
+            background: white;
+        }
+
+        .task-info {
+            background: #f5f5ff;
+            border: 1px solid #e5e3ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 18px;
+            display: none;
+        }
+
+        .task-info h4 {
+            font-size: 12px;
+            color: #5145df;
+            margin-bottom: 8px;
+        }
+
+        .task-info p {
+            font-size: 11px;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        /* BUTTON */
+
+        .assign-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(110deg, #5145df, #7965ef);
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .assign-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px #5145df35;
+        }
+
+        /* TABLE */
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 15px;
+        }
+
+        .table-heading h3 {
+            font-size: 17px;
+            color: #172554;
+        }
+
+        .search-box input {
+            padding: 10px 12px;
+            border: 1px solid #e5eaf3;
+            border-radius: 8px;
+            outline: none;
+            width: 180px;
+            font-size: 11px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 10px;
+            font-size: 10px;
+            color: #94a3b8;
+            background: #f8faff;
+        }
+
+        td {
+            padding: 17px 10px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 11px;
+            color: #475569;
+        }
+
+        .task-name {
+            font-weight: 700;
+            color: #172554;
+        }
+
+        .employee {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .avatar {
+            width: 30px;
+            height: 30px;
+            background: #eeedff;
+            color: #5145df;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 700;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            background: #e8f9ee;
+            color: #16a34a;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1200px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:850px) {
+            .sidebar {
+                width: 80px;
+                padding: 20px 9px;
+            }
+
+            .logo-section {
+                justify-content: center;
+                padding: 5px 0 25px;
+            }
+
+            .logo-text,
+            .menu-title,
+            .sidebar a span,
+            .user-info {
+                display: none;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 14px 8px;
+            }
+
+            .main {
+                margin-left: 80px;
+                padding: 20px 13px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+
+        @media(max-width:550px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .table-heading {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo-section">
+
+            <div class="logo-icon">
+                <i class="fas fa-building"></i>
+            </div>
+
+            <div class="logo-text">
+                <h2>JOB STREE</h2>
+                <p>MANAGEMENT PORTAL</p>
+            </div>
+
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="/MangerHomePage">
+            <i class="fas fa-chart-pie"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/AddTask">
+            <i class="fas fa-plus-circle"></i>
+            <span>Add Task</span>
+        </a>
+
+        <a href="/AssignTask" class="active">
+            <i class="fas fa-user-check"></i>
+            <span>Assign Task</span>
+        </a>
+
+        <a href="/ViewComplaintReply">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>Complaint Management</span>
+        </a>
+
+        <a href="/EmployeeRegistration">
+            <i class="fas fa-user-plus"></i>
+            <span>Employee Registration</span>
+        </a>
+
+        <a href="/TaskStatus">
+            <i class="fas fa-chart-line"></i>
+            <span>Task Status & Reports</span>
+        </a>
+
+        <a href="/ViewAttendance">
+            <i class="fas fa-calendar-check"></i>
+            <span>View Attendance</span>
+        </a>
+
+        <div class="menu-divider"></div>
+
+        <p class="menu-title">ACCOUNT SETTINGS</p>
+
+        <a href="/ProfileUpdate">
+            <i class="fas fa-user-edit"></i>
+            <span>Update Profile</span>
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar">M</div>
+
+                <div class="user-info">
+                    <h4>Manager</h4>
+                    <p>Company Manager</p>
+                </div>
+
+            </div>
+
+            <a href="/" class="logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main">
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <div>
+                <h2>Assign Tasks</h2>
+                <p>Assign created tasks to registered employees.</p>
+            </div>
+
+            <div class="manager-badge">
+                <i class="fa-solid fa-shield-halved"></i>
+                Manager Panel
+            </div>
+
+        </div>
+
+
+        <!-- WELCOME -->
+
+        <div class="welcome">
+
+            <h3>Task Assignment Center</h3>
+
+            <p>
+                Select an existing task, choose an employee and assign responsibilities.
+            </p>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <p>Total Tasks Created</p>
+
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+
+                </div>
+
+                <h3>{{total_tasks}}</h3>
+                <h3>{{task|length}}</h3>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <p>Assigned Tasks</p>
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+
+                </div>
+
+                <h3>{{assigned_count}}</h3>
+                <p>Successfully assigned</p>
+
+            </div>
+
+
+           
+
+        </div>
+
+
+        <!-- CONTENT GRID -->
+
+        <div class="content-grid">
+
+
+            <!-- ASSIGN FORM -->
+
+            <div class="form-card">
+
+                <div class="card-heading">
+
+                    <h3>
+                        <i class="fa-solid fa-user-check"></i>
+                        Assign New Task
+                    </h3>
+
+                    <p>Select a task and assign it to an employee.</p>
+
+                </div>
+
+
+                <form id="assignForm" method="POST" action="">
+
+                    {% csrf_token %}
+
+
+                    <div class="form-group">
+
+                        <label>Select Task</label>
+
+                        <select id="taskSelect" name="TASKID" required>
+
+                            <option value="">----------- Choose Task ------------</option>
+
+                            {% for i in task %}
+
+                            <option value="{{i.id}}"
+                                data-description="{{i.Description}}"
+                                data-priority="{{i.Priority}}"
+                                data-date="{{i.Date|date:'Y-m-d'}}">
+
+                                {{i.Task}}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- TASK INFORMATION -->
+
+                    <div class="task-info" id="taskInfo">
+
+                        <h4>Task Information</h4>
+
+                        <p>
+                            <strong>Description:</strong>
+                            <span id="taskDescription"></span>
+                        </p>
+
+                        <p>
+                            <strong>Priority:</strong>
+                            <span id="taskPriority"></span>
+                        </p>
+
+                        <p>
+                            <strong>Date:</strong>
+                            <span id="taskDate"></span>
+                        </p>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Select Employee</label>
+
+                        <select id="employeeSelect" name="EmployeeID" required>
+
+                            <option value="">----------- Choose Employee ------------</option>
+
+                            {% for i in employee %}
+
+                            <option value="{{i.id}}">
+                                {{i.Name}}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <button type="submit" class="assign-btn">
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                        Assign Task
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- ASSIGNED TASK TABLE -->
+
+            <div class="table-card">
+
+                <div class="table-heading">
+
+                    <div>
+
+                        <h3>Assigned Task History</h3>
+
+                        <p style="font-size:11px;color:#94a3b8;margin-top:6px;">
+                            View tasks assigned to employees.
+                        </p>
+
+                    </div>
+
+                    <div class="search-box">
+
+                        <input type="text"
+                               id="searchTask"
+                               placeholder="Search tasks...">
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table id="assignedTable">
+
+
+
+                            <tr>
+                                <th>TASK</th>
+                                <th>EMPLOYEE</th>
+                                <th>ASSIGNED DATE</th>
+                                <th>STATUS</th>
+                            </tr>
+
+                    
+
+                            {% for i in assigned %}
+
+                            <tr>
+
+                                <td>
+                                    <div class="task-name">
+                                        {{i.TASKID.Task}}
+                                    </div>
+                                </td>
+
+                                <td>
+
+                                    <div class="employee">
+
+                                        <div>
+                                            {{i.EmployeeID.Name}}
+                                        </div>
+
+                                        
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    {{i.Date|date:"d M Y"}}
+                                </td>
+
+                                <td>
+                                    <span class="badge">Assigned</span>
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="4" class="empty-message">
+                                    No tasks assigned yet.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                    
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // TASK INFORMATION
+
+        const taskSelect = document.getElementById("taskSelect");
+
+        taskSelect.addEventListener("change", function () {
+
+            const selected = this.options[this.selectedIndex];
+
+            const info = document.getElementById("taskInfo");
+
+            if (!this.value) {
+
+                info.style.display = "none";
+
+                return;
+
+            }
+
+            document.getElementById("taskDescription").textContent =
+                selected.dataset.description || "Not available";
+
+            document.getElementById("taskPriority").textContent =
+                selected.dataset.priority || "Not available";
+
+            document.getElementById("taskDate").textContent =
+                selected.dataset.date || "Not available";
+
+            info.style.display = "block";
+
+        });
+
+
+        // SEARCH ASSIGNED TASKS
+
+        const searchInput = document.getElementById("searchTask");
+
+        searchInput.addEventListener("input", function () {
+
+            const search = this.value.toLowerCase();
+
+            const rows = document.querySelectorAll("#assignedTable tbody tr");
+
+            rows.forEach(function (row) {
+
+                const text = row.textContent.toLowerCase();
+
+                row.style.display = text.includes(search) ? "" : "none";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

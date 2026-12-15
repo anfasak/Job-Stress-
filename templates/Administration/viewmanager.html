@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobStress | Manager Profile</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #E8EDF7;
+            color: #253858;
+        }
+
+        /* Dashboard Layout */
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 230px;
+            background: linear-gradient(180deg, #253858, #354d78);
+            padding: 25px 18px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 10px 30px;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #6386e8, #9274dc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            color: #aab8d3;
+            letter-spacing: 1.5px;
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            color: #d2dced;
+            text-decoration: none;
+            font-size: 12px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.16);
+            color: white;
+        }
+
+        .sidebar-menu a.active {
+            border-left: 3px solid #8eabff;
+        }
+
+        /* Main Content */
+
+        .main-content {
+            flex: 1;
+            padding: 30px 35px;
+            min-width: 0;
+        }
+
+        /* Topbar */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h2 {
+            font-size: 23px;
+            font-weight: 600;
+            color: #253858;
+        }
+
+        .page-heading p {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 5px;
+        }
+
+        /* Add Manager Button */
+
+        .add-manager-btn {
+            background: linear-gradient(135deg, #526FCB, #6386e8);
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .add-manager-btn:hover {
+            background: #354d78;
+            transform: translateY(-2px);
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #526FCB, #725CC5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .profile-info h4 {
+            font-size: 12px;
+            color: #253858;
+        }
+
+        .profile-info p {
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* Manager Profile Card */
+
+        .manager-card {
+            background: #F4F1FA;
+            border: 1px solid #D9DFEC;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 18px rgba(37, 56, 88, 0.04);
+        }
+
+        /* Profile Header */
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #E0E5EF;
+        }
+
+        .manager-avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #526FCB, #9274DC);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            font-weight: 600;
+        }
+
+        .manager-heading h3 {
+            font-size: 20px;
+            color: #253858;
+        }
+
+        .manager-heading p {
+            font-size: 12px;
+            color: #8995aa;
+            margin-top: 5px;
+        }
+
+        .manager-badge {
+            display: inline-block;
+            margin-top: 9px;
+            padding: 5px 13px;
+            background: #DDF3E9;
+            color: #27835B;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* Details Heading */
+
+        .details-heading {
+            margin: 25px 0 20px;
+        }
+
+        .details-heading h3 {
+            font-size: 16px;
+            color: #253858;
+        }
+
+        .details-heading p {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 4px;
+        }
+
+        /* Details Grid */
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .detail-box {
+            background: white;
+            border: 1px solid #E0E5EF;
+            border-radius: 10px;
+            padding: 17px 20px;
+            min-height: 85px;
+        }
+
+        .detail-label {
+            font-size: 10px;
+            color: #8995aa;
+            margin-bottom: 8px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            font-size: 13px;
+            color: #253858;
+            font-weight: 600;
+        }
+
+        .address-box {
+            grid-column: span 2;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 900px) {
+
+            .sidebar {
+                width: 190px;
+            }
+
+            .main-content {
+                padding: 25px 20px;
+            }
+        }
+
+        @media(max-width: 650px) {
+
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .logo {
+                padding-bottom: 10px;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .sidebar-menu a {
+                margin: 0;
+                padding: 10px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .manager-card {
+                padding: 20px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .address-box {
+                grid-column: span 1;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">✦</div>
+                JobStress
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <div class="sidebar-menu">
+
+                <a href="AdminHome">
+                    ▦ Dashboard
+                </a>
+
+                <a href="ViewManager" class="active">
+                    👨‍💼 View Manager
+                </a>
+
+                <a href="ViewEmploye">
+                    👥 View Employee
+                </a>
+
+                <a href="ComplaintView">
+                    📩 View Complaint
+                </a>
+
+                <a href="ViewFeedback">
+                    ⭐ View Feedback
+                </a>
+
+                <p class="menu-title">ACCOUNT</p>
+
+                <a href="/">
+                    ↪ Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+            <!-- Header -->
+
+            <div class="topbar">
+
+                <div class="page-heading">
+                    <h2>View Manager</h2>
+                    <p>View the company manager's profile and personal details.</p>
+                </div>
+
+                <!-- Add Manager Button -->
+
+                <a href="AddManager" class="add-manager-btn">
+                    + Add Manager
+                </a>
+
+                <div class="admin-profile">
+
+                    <div class="profile-icon">A</div>
+
+                    <div class="profile-info">
+                        <h4>Administrator</h4>
+                        <p>Admin Panel</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Manager Profile -->
+
+            {% for i in manager %}
+
+            <div class="manager-card">
+
+                <!-- Profile Header -->
+
+                <div class="profile-header">
+
+                    <div class="manager-avatar">
+                        M
+                    </div>
+
+                    <div class="manager-heading">
+
+                        <h3>{{i.name}}</h3>
+
+                        <p>Company Manager</p>
+
+                        <span class="manager-badge">
+                            ● Active Manager
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Manager Information -->
+
+                <div class="details-heading">
+
+                    <h3>Personal Information</h3>
+
+                    <p>Complete details of the company manager</p>
+
+                </div>
+
+
+                <div class="details-grid">
+
+                    <div class="detail-box">
+
+                        <p class="detail-label">Full Name</p>
+
+                        <p class="detail-value">
+                            {{i.name}}
+                        </p>
+
+                    </div>
+
+
+                    <div class="detail-box">
+
+                        <p class="detail-label">Age</p>
+
+                        <p class="detail-value">
+                            {{i.age}}
+                        </p>
+
+                    </div>
+
+
+                    <div class="detail-box">
+
+                        <p class="detail-label">Qualification</p>
+
+                        <p class="detail-value">
+                            {{i.Qualification}}
+                        </p>
+
+                    </div>
+
+
+                    <div class="detail-box">
+
+                        <p class="detail-label">Gender</p>
+
+                        <p class="detail-value">
+                            {{i.Gender}}
+                        </p>
+
+                    </div>
+
+
+                    <div class="detail-box">
+
+                        <p class="detail-label">Phone Number</p>
+
+                        <p class="detail-value">
+                            {{i.Phone}}
+                        </p>
+
+                    </div>
+
+
+                    <div class="detail-box address-box">
+
+                        <p class="detail-label">Email</p>
+
+                        <p class="detail-value">
+                            {{i.address}}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+            <!-- Footer -->
+
+            <div class="footer">
+                © 2026 JobStress. All rights reserved.
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

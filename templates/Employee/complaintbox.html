@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobStress | Submit Complaint</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #E8EDF7;
+            color: #253858;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 230px;
+            background: linear-gradient(180deg, #253858, #354d78);
+            padding: 25px 18px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 10px 30px;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #6386e8, #9274dc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            color: #aab8d3;
+            letter-spacing: 1.5px;
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            color: #d2dced;
+            text-decoration: none;
+            font-size: 12px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.16);
+            color: white;
+        }
+
+        .sidebar-menu a.active {
+            border-left: 3px solid #8eabff;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            padding: 30px 35px;
+            min-width: 0;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h2 {
+            font-size: 23px;
+            font-weight: 600;
+            color: #253858;
+        }
+
+        .page-heading p {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 5px;
+        }
+
+        .employee-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #526FCB, #725CC5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .profile-info h4 {
+            font-size: 12px;
+            color: #253858;
+        }
+
+        .profile-info p {
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* INFORMATION CARDS */
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .info-card {
+            background: #F4F1FA;
+            padding: 18px;
+            border-radius: 13px;
+            border: 1px solid #D9DFEC;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .info-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .blue {
+            background: #DCE6FC;
+        }
+
+        .orange {
+            background: #FFF0D6;
+        }
+
+        .green {
+            background: #DDF3E9;
+        }
+
+        .info-card h3 {
+            font-size: 21px;
+            color: #253858;
+        }
+
+        .info-card p {
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* FORM SECTION */
+
+        .content-section {
+            background: #F4F1FA;
+            border: 1px solid #D9DFEC;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(37, 56, 88, 0.04);
+        }
+
+        .section-heading {
+            margin-bottom: 22px;
+        }
+
+        .section-heading h3 {
+            font-size: 16px;
+            color: #253858;
+        }
+
+        .section-heading p {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 5px;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #52617c;
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: #CF5555;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #D2DAE9;
+            border-radius: 8px;
+            background: white;
+            color: #253858;
+            font-size: 11px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #526FCB;
+            box-shadow: 0 0 0 3px rgba(82, 111, 203, 0.08);
+        }
+
+        .form-group textarea {
+            height: 125px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .helper-text {
+            display: block;
+            font-size: 10px;
+            color: #8995aa;
+            margin-top: 6px;
+        }
+
+        /* BUTTONS */
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .reset-btn,
+        .submit-btn {
+            padding: 11px 22px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .reset-btn {
+            background: white;
+            border: 1px solid #D2DAE9;
+            color: #52617c;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #526FCB, #725CC5);
+            border: none;
+            color: white;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.88;
+        }
+
+        .reset-btn:hover {
+            background: #E8EDF7;
+        }
+
+        /* SUCCESS MESSAGE */
+
+        .success-message {
+            display: none;
+            background: #DDF3E9;
+            border: 1px solid #B7E4CE;
+            color: #27835B;
+            padding: 13px 16px;
+            border-radius: 8px;
+            font-size: 11px;
+            margin-bottom: 18px;
+        }
+
+        /* COMPLAINT HISTORY */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 720px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #E8EDF7;
+        }
+
+        th {
+            padding: 14px 12px;
+            text-align: left;
+            font-size: 10px;
+            color: #52617c;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #E4E8F0;
+            font-size: 10px;
+            color: #64728a;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: #F0EFF8;
+        }
+
+        /* STATUS */
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .pending {
+            background: #FFF0D6;
+            color: #C17A13;
+        }
+
+        .resolved {
+            background: #DDF3E9;
+            color: #27835B;
+        }
+
+        .inprogress {
+            background: #DCE6FC;
+            color: #526FCB;
+        }
+
+        /* VIEW REPLY BUTTON */
+
+        .view-reply-btn {
+            padding: 7px 13px;
+            border: none;
+            border-radius: 6px;
+            background: #526FCB;
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .view-reply-btn:hover {
+            opacity: 0.88;
+        }
+
+        /* REPLY POPUP */
+
+        .reply-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(20, 30, 50, 0.48);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .reply-modal-content {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+        }
+
+        .reply-modal-content h3 {
+            color: #253858;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .reply-modal-content p {
+            color: #64728a;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .close-reply {
+            margin-top: 18px;
+            padding: 9px 18px;
+            border: 0;
+            border-radius: 6px;
+            background: #526FCB;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            .sidebar {
+                width: 190px;
+            }
+
+            .main-content {
+                padding: 25px 20px;
+            }
+
+            .info-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .logo {
+                padding-bottom: 10px;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .sidebar-menu a {
+                margin: 0;
+                padding: 10px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+        }
+
+        @media(max-width: 400px) {
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">✦</div>
+                JobStress
+            </div>
+
+            <p class="menu-title">EMPLOYEE MENU</p>
+
+            <div class="sidebar-menu">
+
+                <a href="EmployeeHomepage">
+                    ▦ <span>Dashboard</span>
+                </a>
+
+                <a href="ViewTask">
+                    📋 <span>View Tasks</span>
+                </a>
+
+                <a href="MarkAttendence">
+                    ✅ <span>Mark Attendance</span>
+                </a>
+
+                <a href="TaskIssueReport">
+                    📊 <span>Report Task Issue</span>
+                </a>
+
+                <a href="SendComplaint" class="active">
+                    📩 <span>Submit Complaint</span>
+                </a>
+
+                <a href="SendFeedback">
+                    ⭐ <span>Feedback & Rating</span>
+                </a>
+
+                <a href="/">
+                    ↪ <span>Logout</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <div class="topbar">
+
+                <div class="page-heading">
+                    <h2>Submit Complaint</h2>
+                    <p>Share your workplace concerns with the management.</p>
+                </div>
+
+                <div class="employee-profile">
+
+                    <div class="profile-icon">E</div>
+
+                    <div class="profile-info">
+                        <h4>Employee Name</h4>
+                        <p>Employee Panel</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- INFORMATION CARDS -->
+
+            <div class="info-cards">
+
+                <div class="info-card">
+
+                    <div class="info-icon blue">📩</div>
+
+                    <div>
+                        <h3 id="totalCount">0</h3>
+                        <p>Total Complaints</p>
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <div class="info-icon orange">⌛</div>
+
+                    <div>
+                        <h3 id="pendingCount">0</h3>
+                        <p>Pending Complaints</p>
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <div class="info-icon green">✓</div>
+
+                    <div>
+                        <h3 id="resolvedCount">0</h3>
+                        <p>Resolved Complaints</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COMPLAINT FORM -->
+
+            <div class="content-section">
+
+                <div class="section-heading">
+                    <h3>New Complaint</h3>
+                    <p>Fill in the details below to submit your complaint.</p>
+                </div>
+
+                <div class="success-message" id="successMessage">
+                    ✓ Your complaint has been submitted successfully!
+                </div>
+
+                <form action="/SendComplaints" method="post">
+
+                    {% csrf_token %}
+
+                    <div class="form-grid">
+
+                        <!-- COMPLAINT SUBJECT -->
+
+                        <div class="form-group">
+
+                            <label for="subject">
+                                Complaint Subject <span class="required">*</span>
+                            </label>
+
+                            <input type="text" id="subject" name="Complaint" placeholder="Enter complaint subject"
+                                maxlength="150" required>
+
+                        </div>
+
+                        <!-- COMPLAINT DATE -->
+
+                        <div class="form-group">
+
+                            <label for="complaintDate">
+                                Complaint Date
+                            </label>
+
+                            <input type="date" id="complaintDate" name="Date" readonly>
+
+                        </div>
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="form-group full-width">
+
+                            <label for="description">
+                                Complaint Description <span class="required">*</span>
+                            </label>
+
+                            <textarea id="description" name="Description"
+                                placeholder="Explain your complaint in detail..." minlength="10" maxlength="2000"
+                                required></textarea>
+
+                            <span class="helper-text">
+                                Provide enough details to help management understand your concern.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTONS -->
+
+                    <div class="form-actions">
+
+                        <button type="reset" class="reset-btn">
+                            Clear Form
+                        </button>
+
+                        <button type="submit" class="submit-btn">
+                            Submit Complaint →
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- COMPLAINT HISTORY -->
+
+            <div class="content-section">
+
+                <div class="section-heading">
+                    <h3>My Complaint History</h3>
+                    <p>Track the complaints you have submitted.</p>
+                </div>
+
+                <div class="table-container">
+
+                    <table id="complaintTable">
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>COMPLAINT</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                                <th>REPLY</th>
+                            </tr>
+
+                
+
+                            {% for i in Viewcomplaint %}
+
+                            <tr>
+
+                                <td>{{ forloop.counter }}</td>
+
+                                <td>{{ i.Complaint }}</td>
+
+                                <td>{{ i.Date }}</td>
+
+                                <td>
+
+                                    {% if i.Reply %}
+
+                                    <span class="status resolved">
+                                        Resolved
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="status pending">
+                                        Pending
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td class="no-reply">
+                                    <strong>Admin Reply:</strong>
+                                    {{i.Reply}}
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td colspan="5" style="text-align:center;">
+                                    No complaints submitted yet.
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- VIEW REPLY POPUP -->
+
+            <div class="reply-modal" id="replyModal">
+
+                <div class="reply-modal-content">
+
+                    <h3>Manager Reply</h3>
+
+                    <p id="replyText"></p>
+
+                    <button type="button" class="close-reply" onclick="closeReply()">
+
+                        Close
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+
+            <div class="footer">
+                © 2026 JobStress. All rights reserved.
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // ==========================================
+            // SET CURRENT DATE
+            // ==========================================
+
+            function setCurrentDate() {
+
+                const dateInput = document.getElementById("complaintDate");
+
+                if (!dateInput) return;
+
+                const today = new Date();
+
+                const year = today.getFullYear();
+
+                const month = String(today.getMonth() + 1).padStart(2, '0');
+
+                const day = String(today.getDate()).padStart(2, '0');
+
+                dateInput.value = `${year}-${month}-${day}`;
+
+            }
+
+            setCurrentDate();
+
+
+            // ==========================================
+            // REPLY MODAL ELEMENTS
+            // ==========================================
+
+            const replyModal = document.getElementById("replyModal");
+
+            const replyText = document.getElementById("replyText");
+
+
+            // ==========================================
+            // VIEW MANAGER REPLY
+            // ==========================================
+
+            function viewReply(reply) {
+
+                if (!replyModal || !replyText) return;
+
+                replyText.textContent = reply;
+
+                replyModal.style.display = "flex";
+
+            }
+
+
+            // ==========================================
+            // CLOSE REPLY POPUP
+            // ==========================================
+
+            function closeReply() {
+
+                if (!replyModal) return;
+
+                replyModal.style.display = "none";
+
+            }
+
+
+            // Make functions available to HTML
+
+            window.viewReply = viewReply;
+
+            window.closeReply = closeReply;
+
+
+            // ==========================================
+            // CONNECT REPLY BUTTONS
+            // ==========================================
+
+            const complaintRows = document.querySelectorAll(
+                "#complaintTable tbody tr"
+            );
+
+            complaintRows.forEach(row => {
+
+                const replyCell = row.querySelector(".no-reply");
+
+                if (!replyCell) return;
+
+                const reply = replyCell.textContent
+                    .replace("Admin Reply:", "")
+                    .trim();
+
+                replyCell.textContent = "";
+
+                if (reply && reply.toLowerCase() !== "none") {
+
+                    const button = document.createElement("button");
+
+                    button.type = "button";
+
+                    button.className = "view-reply-btn";
+
+                    button.textContent = "View Reply";
+
+                    button.addEventListener("click", function () {
+
+                        viewReply(reply);
+
+                    });
+
+                    replyCell.appendChild(button);
+
+                }
+
+                else {
+
+                    replyCell.textContent = "No Reply";
+
+                }
+
+            });
+
+
+            // ==========================================
+            // CLOSE POPUP BUTTON
+            // ==========================================
+
+            const closeButton = document.querySelector(".close-reply");
+
+            if (closeButton) {
+
+                closeButton.addEventListener("click", closeReply);
+
+            }
+
+
+            // ==========================================
+            // CLOSE POPUP WHEN CLICKING OUTSIDE
+            // ==========================================
+
+            if (replyModal) {
+
+                replyModal.addEventListener("click", function (event) {
+
+                    if (event.target === replyModal) {
+
+                        closeReply();
+
+                    }
+
+                });
+
+            }
+
+
+            // ==========================================
+            // CLOSE POPUP USING ESCAPE KEY
+            // ==========================================
+
+            document.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape") {
+
+                    closeReply();
+
+                }
+
+            });
+
+
+            // ==========================================
+            // UPDATE COMPLAINT STATISTICS
+            // ==========================================
+
+            function updateCounts() {
+
+                const rows = document.querySelectorAll(
+                    "#complaintTable tbody tr"
+                );
+
+                let total = 0;
+
+                let pending = 0;
+
+                let resolved = 0;
+
+
+                rows.forEach(row => {
+
+                    const status = row.querySelector(".status");
+
+                    // Ignore empty-history rows
+
+                    if (!status) return;
+
+                    total++;
+
+                    if (status.classList.contains("pending")) {
+
+                        pending++;
+
+                    }
+
+                    else if (status.classList.contains("resolved")) {
+
+                        resolved++;
+
+                    }
+
+                });
+
+
+                // Update Total Complaints
+
+                document.getElementById("totalCount").textContent = total;
+
+
+                // Update Pending Complaints
+
+                document.getElementById("pendingCount").textContent = pending;
+
+
+                // Update Resolved Complaints
+
+                document.getElementById("resolvedCount").textContent = resolved;
+
+            }
+
+
+            // ==========================================
+            // INITIALIZE DASHBOARD COUNTS
+            // ==========================================
+
+            updateCounts();
+
+
+        });
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobStress | Add Manager</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #E8EDF7;
+            color: #253858;
+            padding: 35px 20px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* TOP HEADER */
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: linear-gradient(135deg, #526FCB, #9274DC);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 20px;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            font-weight: 700;
+            color: #253858;
+        }
+
+        .brand p {
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: white;
+            color: #526FCB;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #dce3ef;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #526FCB;
+            color: white;
+        }
+
+        /* PAGE INTRO */
+
+        .page-intro {
+            margin-bottom: 25px;
+        }
+
+        .page-intro h1 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #253858;
+            margin-bottom: 7px;
+        }
+
+        .page-intro p {
+            font-size: 12px;
+            color: #8995aa;
+        }
+
+        /* FORM CARD */
+
+        .form-container {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 5px 25px rgba(37, 56, 88, 0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* FORM HEADER */
+
+        .form-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #edf0f6;
+            margin-bottom: 28px;
+        }
+
+        .form-icon {
+            width: 50px;
+            height: 50px;
+            background: #e8efff;
+            color: #526FCB;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .form-heading h3 {
+            font-size: 16px;
+            color: #253858;
+        }
+
+        .form-heading p {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 4px;
+        }
+
+        /* SECTION TITLE */
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #526FCB;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .section-title i {
+            font-size: 14px;
+        }
+
+        /* FORM GRID */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px 25px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #354d78;
+            margin-bottom: 8px;
+        }
+
+        .input-group label span {
+            color: #e34e59;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce3ef;
+            border-radius: 8px;
+            outline: none;
+            background: #fbfcff;
+            font-size: 12px;
+            color: #253858;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            border-color: #6386e8;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(99, 134, 232, 0.10);
+        }
+
+        .input-group input::placeholder,
+        .input-group textarea::placeholder {
+            color: #a6b0c1;
+        }
+
+        .input-group textarea {
+            height: 95px;
+            resize: vertical;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* DIVIDER */
+
+        .form-divider {
+            border: none;
+            border-top: 1px solid #edf0f6;
+            margin: 30px 0;
+        }
+
+        /* PASSWORD */
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 42px;
+        }
+
+        .password-box i {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8995aa;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* BUTTONS */
+
+        .form-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 32px;
+            padding-top: 25px;
+            border-top: 1px solid #edf0f6;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .reset-btn {
+            background: #edf1f8;
+            color: #52627d;
+        }
+
+        .reset-btn:hover {
+            background: #dce3ef;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #526FCB, #6386e8);
+            color: white;
+        }
+
+        .submit-btn:hover {
+            background: #354d78;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(82, 111, 203, 0.2);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 650px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .top-header {
+                gap: 12px;
+            }
+
+            .brand h2 {
+                font-size: 18px;
+            }
+
+            .page-intro h1 {
+                font-size: 22px;
+            }
+
+            .form-container {
+                padding: 22px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+
+            .form-buttons {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="top-header">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+
+                <div>
+                    <h2>JobStress</h2>
+                    <p>Employee Management System</p>
+                </div>
+
+            </div>
+
+            <a href="/ViewManager" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back
+            </a>
+
+        </div>
+
+
+        <!-- PAGE INTRO -->
+
+        <div class="page-intro">
+
+            <h1>Add New Manager</h1>
+
+            <p>
+                Register a manager and provide the necessary account information.
+            </p>
+
+        </div>
+
+
+        <!-- FORM CONTAINER -->
+
+        <div class="form-container">
+
+            <div class="form-heading">
+
+                <div class="form-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+
+                <div>
+                    <h3>Manager Registration</h3>
+                    <p>Fill in the details below to register a new manager.</p>
+                </div>
+
+            </div>
+
+
+            <form method="post" action="">
+
+                {% csrf_token %}
+
+
+                <!-- PERSONAL INFORMATION -->
+
+                <div class="section-title">
+
+                    <i class="fas fa-user"></i>
+
+                    Personal Information
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="input-group">
+
+                        <label>Manager Name <span>*</span></label>
+
+                        <input type="text"
+                               name="name"
+                               placeholder="Enter manager name"
+                               required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>Age <span>*</span></label>
+
+                        <input type="number"
+                               name="age"
+                               placeholder="Enter age"
+                               min="18"
+                               required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>Gender <span>*</span></label>
+
+                        <select name="Gender" required>
+
+                            <option value="">Select Gender</option>
+
+                            <option value="Male">Male</option>
+
+                            <option value="Female">Female</option>
+
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>Qualification <span>*</span></label>
+
+                        <input type="text"
+                               name="Qualification"
+                               placeholder="Enter qualification"
+                               required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>Phone Number <span>*</span></label>
+
+                        <input type="tel"
+                               name="Phone"
+                               placeholder="Enter 10 digit phone number"
+                               pattern="[0-9]{10}"
+                               maxlength="10"
+                               required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>Email Address <span>*</span></label>
+
+                        <input type="email"
+                               name="address"
+                               placeholder="Enter email address"
+                               required>
+
+                    </div>
+
+
+                   
+
+
+                </div>
+
+
+                <hr class="form-divider">
+
+
+                <!-- LOGIN INFORMATION -->
+
+                <div class="section-title">
+
+                    <i class="fas fa-lock"></i>
+
+                    Login Information
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="input-group">
+
+                        <label>Username <span>*</span></label>
+
+                        <input type="text"
+                               name="username"
+                               placeholder="Create username"
+                               required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>Password <span>*</span></label>
+
+                        <div class="password-box">
+
+                            <input type="password"
+                                   name="password"
+                                   id="password"
+                                   placeholder="Create password"
+                                   required>
+
+                            <i class="fas fa-eye"
+                               id="togglePassword"
+                               onclick="togglePassword()"></i>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-buttons">
+
+                    <button type="reset" class="btn reset-btn">
+
+                        <i class="fas fa-rotate-left"></i>
+
+                        Reset
+
+                    </button>
+
+
+                    <button type="submit" class="btn submit-btn">
+
+                        <i class="fas fa-user-plus"></i>
+
+                        Add Manager
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+
+            © 2026 JobStress. All rights reserved.
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function togglePassword() {
+
+            const password = document.getElementById("password");
+
+            const icon = document.getElementById("togglePassword");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                icon.classList.remove("fa-eye");
+
+                icon.classList.add("fa-eye-slash");
+
+            }
+
+            else {
+
+                password.type = "password";
+
+                icon.classList.remove("fa-eye-slash");
+
+                icon.classList.add("fa-eye");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

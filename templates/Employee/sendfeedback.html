@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobStress | Feedback</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #E8EDF7;
+            color: #253858;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR - SAME DESIGN */
+
+        .sidebar {
+            width: 230px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #253858, #354d78);
+            padding: 25px 18px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 10px 30px;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #6386e8, #9274dc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            color: #aab8d3;
+            letter-spacing: 1.5px;
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            color: #d2dced;
+            text-decoration: none;
+            font-size: 12px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.16);
+            color: white;
+        }
+
+        .sidebar-menu a.active {
+            border-left: 3px solid #8eabff;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px 35px;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .page-heading h2 {
+            font-size: 23px;
+            font-weight: 600;
+        }
+
+        .page-heading p {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 5px;
+        }
+
+        .employee-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #526FCB, #725CC5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .profile-info h4 {
+            font-size: 12px;
+        }
+
+        .profile-info p {
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* HERO SECTION */
+
+        .feedback-hero {
+            background: #F4F1FA;
+            border: 1px solid #D9DFEC;
+            border-radius: 16px;
+            padding: 25px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #E5EAF9;
+            color: #526FCB;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .hero-content h2 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .hero-content p {
+            color: #8995aa;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .hero-illustration {
+            width: 100px;
+            height: 100px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #DCE6FC, #EAE0FA);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            flex-shrink: 0;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: #F4F1FA;
+            border: 1px solid #D9DFEC;
+            border-radius: 13px;
+            padding: 17px 20px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 11px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 19px;
+        }
+
+        .stat-blue {
+            background: #DCE6FC;
+        }
+
+        .stat-purple {
+            background: #EAE0FA;
+        }
+
+        .stat-yellow {
+            background: #FFF0D6;
+        }
+
+        .stat-card h3 {
+            font-size: 21px;
+        }
+
+        .stat-card p {
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* MAIN GRID */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.8fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        /* FORM CARD */
+
+        .feedback-form-card {
+            background: #F4F1FA;
+            border: 1px solid #D9DFEC;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .section-title {
+            margin-bottom: 22px;
+        }
+
+        .section-title h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .section-title p {
+            font-size: 10px;
+            color: #8995aa;
+            margin-top: 5px;
+        }
+
+        /* RATING BOX */
+
+        .rating-box {
+            background: white;
+            border: 1px solid #D9DFEC;
+            border-radius: 13px;
+            padding: 25px 15px;
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .rating-box h4 {
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .rating-emoji {
+            font-size: 40px;
+            margin-bottom: 8px;
+            min-height: 48px;
+        }
+
+        .star-list {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .star-list button {
+            border: none;
+            background: transparent;
+            color: #D8DCE5;
+            font-size: 35px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .star-list button.active {
+            color: #F2B544;
+        }
+
+        .star-list button:hover {
+            transform: scale(1.15);
+        }
+
+        .rating-description {
+            font-size: 11px;
+            color: #8995aa;
+        }
+
+        .rating-description strong {
+            color: #C17A13;
+        }
+
+        /* FORM GROUP */
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #52617c;
+            margin-bottom: 9px;
+        }
+
+        .required {
+            color: #CF5555;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 14px;
+            border: 1px solid #D2DAE9;
+            border-radius: 9px;
+            background: white;
+            outline: none;
+            resize: vertical;
+            font-size: 11px;
+            line-height: 1.8;
+            color: #253858;
+        }
+
+        .form-group textarea:focus {
+            border-color: #526FCB;
+            box-shadow: 0 0 0 3px rgba(82, 111, 203, 0.08);
+        }
+
+        .character-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 7px;
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* BUTTONS */
+
+        .form-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .clear-btn,
+        .submit-btn {
+            padding: 12px 21px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .clear-btn {
+            background: white;
+            color: #52617c;
+            border: 1px solid #D2DAE9;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #526FCB, #725CC5);
+            color: white;
+            border: none;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.88;
+        }
+
+        /* RIGHT PANEL */
+
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .message-card {
+            background: linear-gradient(145deg, #253858, #526FCB);
+            color: white;
+            padding: 23px;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card .message-icon {
+            font-size: 28px;
+            margin-bottom: 14px;
+        }
+
+        .message-card h3 {
+            font-size: 15px;
+            margin-bottom: 9px;
+        }
+
+        .message-card p {
+            color: #DCE6FC;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .message-card .quote {
+            font-size: 35px;
+            position: absolute;
+            right: 17px;
+            bottom: 5px;
+            opacity: 0.2;
+        }
+
+        /* GUIDELINES */
+
+        .guideline-card {
+            background: #F4F1FA;
+            border: 1px solid #D9DFEC;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .guideline-card h3 {
+            font-size: 14px;
+            margin-bottom: 17px;
+        }
+
+        .guideline {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            margin-bottom: 16px;
+        }
+
+        .guideline:last-child {
+            margin-bottom: 0;
+        }
+
+        .guideline-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: #E5EAF9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .guideline h4 {
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .guideline p {
+            font-size: 10px;
+            color: #8995aa;
+            line-height: 1.7;
+        }
+
+        /* SUCCESS MESSAGE */
+
+        .success-message {
+            display: none;
+            background: #DDF3E9;
+            color: #27835B;
+            border: 1px solid #B7E4CE;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 11px;
+            margin-bottom: 18px;
+        }
+
+        /* HISTORY */
+
+        .history-section {
+            background: #F4F1FA;
+            border: 1px solid #D9DFEC;
+            border-radius: 15px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .history-header h3 {
+            font-size: 15px;
+        }
+
+        .history-header p {
+            font-size: 10px;
+            color: #8995aa;
+            margin-top: 5px;
+        }
+
+        .history-count {
+            background: #E5EAF9;
+            color: #526FCB;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .history-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .history-card {
+            background: white;
+            border: 1px solid #E0E5EF;
+            border-radius: 11px;
+            padding: 16px;
+        }
+
+        .history-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .history-stars {
+            color: #F2B544;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .history-date {
+            font-size: 9px;
+            color: #8995aa;
+        }
+
+        .history-card p {
+            font-size: 10px;
+            color: #64728a;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .empty-history {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 25px;
+            color: #8995aa;
+            font-size: 11px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1050px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .right-panel {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .main-content {
+                padding: 25px 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 15px;
+            }
+
+            .logo {
+                padding-bottom: 10px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .sidebar-menu a {
+                margin: 0;
+                padding: 10px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .right-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .history-list {
+                grid-template-columns: 1fr;
+            }
+
+            .feedback-hero {
+                padding: 20px;
+            }
+
+            .hero-illustration {
+                width: 65px;
+                height: 65px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .form-buttons {
+                flex-direction: column;
+            }
+
+            .form-buttons button {
+                width: 100%;
+            }
+
+            .star-list {
+                gap: 5px;
+            }
+
+            .star-list button {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">✦</div>
+                JobStress
+            </div>
+
+            <p class="menu-title">EMPLOYEE MENU</p>
+
+            <div class="sidebar-menu">
+
+                <a href="EmployeeHomepage">
+                    ▦ <span>Dashboard</span>
+                </a>
+
+                <a href="ViewTask">
+                    📋 <span>View Tasks</span>
+                </a>
+
+                <a href="MarkAttendence">
+                    ✅ <span>Mark Attendance</span>
+                </a>
+
+                <a href="TaskIssueReport">
+                    📊 <span>Report Task Issue</span>
+                </a>
+
+                <a href="SendComplaint">
+                    📩 <span>Submit Complaint</span>
+                </a>
+
+                <a href="SendFeedback" class="active">
+                    ⭐ <span>Feedback & Rating</span>
+                </a>
+
+                <a href="/">
+                    ↪ <span>Logout</span>
+                </a>
+
+            </div>
+
+        </aside>
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <div class="topbar">
+
+                <div class="page-heading">
+                    <h2>Feedback & Rating</h2>
+                    <p>Share your thoughts and help improve our workplace.</p>
+                </div>
+
+                <div class="employee-profile">
+                    <div class="profile-icon">E</div>
+
+                    <div class="profile-info">
+                        <h4>Employee Name</h4>
+                        <p>Employee Panel</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- HERO -->
+
+            <div class="feedback-hero">
+
+                <div class="hero-content">
+                    <span class="hero-tag">EMPLOYEE VOICE</span>
+
+                    <h2>Your Feedback Makes a Difference!</h2>
+
+                    <p>
+                        We believe every employee deserves to be heard.
+                        Share your experience, suggestions and ideas
+                        to help create a healthier workplace.
+                    </p>
+                </div>
+
+                <div class="hero-illustration">💬</div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-blue">📝</div>
+                    <div>
+                        <h3 id="totalFeedback">2</h3>
+                        <p>Total Feedback</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-purple">⭐</div>
+                    <div>
+                        <h3 id="averageRating">4.5</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-yellow">🌟</div>
+                    <div>
+                        <h3 id="fiveStarCount">1</h3>
+                        <p>Five Star Reviews</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- CONTENT GRID -->
+
+            <div class="content-grid">
+
+                <!-- FEEDBACK FORM -->
+
+                <section class="feedback-form-card">
+
+                    <div class="section-title">
+                        <h3>Submit Your Feedback</h3>
+                        <p>Rate your experience and write your suggestions.</p>
+                    </div>
+
+                    <div class="success-message" id="successMessage" role="status" aria-live="polite">
+                        ✓ Your feedback has been submitted successfully!
+                    </div>
+
+                    <form id="feedbackForm" method="post">
+
+                        {% csrf_token %}
+
+                        <!-- STAR RATING -->
+
+                        <div class="rating-box">
+
+                            <h4>How would you rate your experience?</h4>
+
+                            <div class="rating-emoji" id="ratingEmoji">😊</div>
+
+                            <div class="star-list" id="starRating">
+
+                                <button type="button" name="Rating" data-rating="1" aria-label="1 star">★</button>
+                                <button type="button" name="Rating" data-rating="2" aria-label="2 stars">★</button>
+                                <button type="button" name="Rating" data-rating="3" aria-label="3 stars">★</button>
+                                <button type="button" name="Rating" data-rating="4" aria-label="4 stars">★</button>
+                                <button type="button" name="Rating" data-rating="5" aria-label="5 stars">★</button>
+
+                            </div>
+
+                            <p class="rating-description" id="ratingDescription">
+                                Select your rating
+                            </p>
+
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="form-group">
+
+                            <label for="feedbackDescription">
+                                Feedback Description <span class="required">*</span>
+                            </label>
+
+                            <textarea id="feedbackDescription"
+                                placeholder="Write your feedback, suggestions or experience here..." minlength="5"
+                                name="feedback" maxlength="1000" required></textarea>
+
+                            <div class="character-info">
+                                <span>Minimum 5 characters</span>
+                                <span><span id="charCount">0</span>/1000</span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+
+                        <div class="form-buttons">
+
+                            <button type="reset" class="clear-btn">
+                                Clear Form
+                            </button>
+
+                            <button type="submit" class="submit-btn">
+                                Submit Feedback →
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- RIGHT PANEL -->
+
+                <div class="right-panel">
+
+                    <div class="message-card">
+
+                        <div class="message-icon">💙</div>
+
+                        <h3>Your Voice Matters</h3>
+
+                        <p>
+                            Your feedback helps us understand employee
+                            experiences and improve workplace satisfaction.
+                            Every suggestion counts!
+                        </p>
+
+                        <div class="quote">❝</div>
+
+                    </div>
+
+
+                    <div class="guideline-card">
+
+                        <h3>Feedback Guidelines</h3>
+
+                        <div class="guideline">
+                            <div class="guideline-icon">✍️</div>
+                            <div>
+                                <h4>Be Clear</h4>
+                                <p>Describe your experience in simple and clear words.</p>
+                            </div>
+                        </div>
+
+                        <div class="guideline">
+                            <div class="guideline-icon">🤝</div>
+                            <div>
+                                <h4>Be Constructive</h4>
+                                <p>Share suggestions that can improve the workplace.</p>
+                            </div>
+                        </div>
+
+                        <div class="guideline">
+                            <div class="guideline-icon">💡</div>
+                            <div>
+                                <h4>Share Ideas</h4>
+                                <p>Your ideas can help make a positive difference.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="footer">
+                © 2026 JobStress. All rights reserved.
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script>
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+
+        let selectedRating = 0;
+
+        const starButtons = document.querySelectorAll("#starRating button");
+
+        const feedbackForm = document.getElementById("feedbackForm");
+
+        const feedbackDescription = document.getElementById("feedbackDescription");
+
+        const ratingDescription = document.getElementById("ratingDescription");
+
+        const ratingEmoji = document.getElementById("ratingEmoji");
+
+        const charCount = document.getElementById("charCount");
+
+        const successMessage = document.getElementById("successMessage");
+
+
+        // ==========================================
+        // RATING LABELS
+        // ==========================================
+
+        const ratingLabels = {
+            1: "Poor",
+            2: "Fair",
+            3: "Good",
+            4: "Very Good",
+            5: "Excellent"
+        };
+
+
+        // ==========================================
+        // RATING EMOJIS
+        // ==========================================
+
+        const ratingEmojis = {
+            1: "😞",
+            2: "😕",
+            3: "😐",
+            4: "😊",
+            5: "🤩"
+        };
+
+
+        // ==========================================
+        // HIDDEN INPUT FOR DJANGO
+        // ==========================================
+
+        let ratingInput = document.getElementById("selectedRating");
+
+        if (!ratingInput) {
+
+            ratingInput = document.createElement("input");
+
+            ratingInput.type = "hidden";
+
+            ratingInput.name = "Rating";
+
+            ratingInput.id = "selectedRating";
+
+            feedbackForm.appendChild(ratingInput);
+
+        }
+
+
+        // ==========================================
+        // STAR RATING
+        // ==========================================
+
+        starButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                selectedRating = Number(this.dataset.rating);
+
+                ratingInput.value = selectedRating;
+
+                updateRating();
+
+            });
+
+        });
+
+
+        // ==========================================
+        // UPDATE RATING DISPLAY
+        // ==========================================
+
+        function updateRating() {
+
+            starButtons.forEach(button => {
+
+                const value = Number(button.dataset.rating);
+
+                button.classList.toggle(
+                    "active",
+                    value <= selectedRating
+                );
+
+            });
+
+
+            if (selectedRating > 0) {
+
+                ratingDescription.innerHTML =
+                    `<strong>${selectedRating}/5 - ${ratingLabels[selectedRating]}</strong>`;
+
+                ratingEmoji.textContent =
+                    ratingEmojis[selectedRating];
+
+            }
+
+            else {
+
+                ratingDescription.textContent =
+                    "Select your rating";
+
+                ratingEmoji.textContent = "😊";
+
+            }
+
+        }
+
+
+        // ==========================================
+        // CHARACTER COUNT
+        // ==========================================
+
+        feedbackDescription.addEventListener("input", function () {
+
+            charCount.textContent = this.value.length;
+
+        });
+
+
+        // ==========================================
+        // FORM SUBMISSION
+        // ==========================================
+
+        feedbackForm.addEventListener("submit", function (event) {
+
+            const description = feedbackDescription.value.trim();
+
+
+            // Check Rating
+
+            if (selectedRating === 0) {
+
+                event.preventDefault();
+
+                alert("Please select your rating.");
+
+                return;
+
+            }
+
+
+            // Check Description
+
+            if (description.length < 5) {
+
+                event.preventDefault();
+
+                alert("Please enter at least 5 characters.");
+
+                feedbackDescription.focus();
+
+                return;
+
+            }
+
+
+            // Set Rating Value
+
+            ratingInput.value = selectedRating;
+
+
+            // Remove unnecessary spaces
+
+            feedbackDescription.value = description;
+
+
+            // Allow Django Form Submission
+
+            // Do not use event.preventDefault() here.
+            // Django will receive the POST request.
+
+        });
+
+
+        // ==========================================
+        // RESET FORM
+        // ==========================================
+
+        feedbackForm.addEventListener("reset", function () {
+
+            selectedRating = 0;
+
+            ratingInput.value = "";
+
+            updateRating();
+
+
+            // Reset Character Count
+
+            charCount.textContent = "0";
+
+
+            // Hide Success Message
+
+            successMessage.style.display = "none";
+
+        });
+
+
+        // ==========================================
+        // INITIALIZE
+        // ==========================================
+
+        updateRating();
+
+        charCount.textContent = feedbackDescription.value.length;
+
+    </script>
+</body>
+
+</html>

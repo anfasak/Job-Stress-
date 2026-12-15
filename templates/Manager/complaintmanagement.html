@@ -1,0 +1,1117 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolve Complaints | Job Street</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f5f7fc;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            width: 265px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: linear-gradient(180deg, #101d38 0%, #172b4d 100%);
+            padding: 25px 16px 18px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            overflow-y: auto;
+            box-shadow: 5px 0 25px rgba(15, 23, 42, 0.08);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 12px 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+            margin-bottom: 22px;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .logo-text h2 {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: white;
+        }
+
+        .logo-text p {
+            font-size: 9px;
+            color: #94a3b8;
+            letter-spacing: 1.5px;
+            margin-top: 3px;
+        }
+
+        .menu-title {
+            color: #8192ad;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            padding: 10px 13px;
+            margin-bottom: 7px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 14px;
+            color: #b8c6dc;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 9px;
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .sidebar a i {
+            width: 20px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .sidebar a.active {
+            background: linear-gradient(90deg, #2563eb, #3478ed);
+            color: white;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.22);
+        }
+
+        .sidebar a.active::before {
+            content: "";
+            position: absolute;
+            left: -16px;
+            top: 8px;
+            height: 28px;
+            width: 3px;
+            background: #38bdf8;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .menu-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 16px 8px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .sidebar-user {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px 10px;
+            margin-bottom: 10px;
+        }
+
+        .user-avatar {
+            width: 37px;
+            height: 37px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .user-info h4 {
+            font-size: 11px;
+            color: white;
+        }
+
+        .user-info p {
+            font-size: 9px;
+            color: #94a3b8;
+            margin-top: 3px;
+        }
+
+        .sidebar-bottom a.logout {
+            color: #fca5a5;
+        }
+
+        .sidebar-bottom a.logout:hover {
+            background: rgba(239, 68, 68, 0.12);
+            color: #fecaca;
+        }
+
+        .main {
+            margin-left: 265px;
+            padding: 35px 40px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h2 {
+            font-size: 25px;
+            color: #172554;
+        }
+
+        .header p {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 7px;
+        }
+
+        .manager-badge {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            color: #5145df;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px #00000005;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 11px;
+            font-size: 18px;
+        }
+
+        .purple {
+            background: #eeedff;
+            color: #6254e7;
+        }
+
+        .orange {
+            background: #fff1e6;
+            color: #f59e0b;
+        }
+
+        .green {
+            background: #e5f9ef;
+            color: #16a34a;
+        }
+
+        .red {
+            background: #feecec;
+            color: #ef4444;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            margin-top: 15px;
+            color: #172554;
+        }
+
+        .stat-card p {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .content-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px #00000005;
+        }
+
+        .content-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .content-heading h3 {
+            font-size: 18px;
+            color: #172554;
+        }
+
+        .content-heading p {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 13px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .search-box input,
+        .filters select {
+            padding: 11px 12px;
+            border: 1px solid #e5eaf3;
+            border-radius: 8px;
+            font-size: 11px;
+            outline: none;
+        }
+
+        .search-box input {
+            padding-left: 34px;
+            width: 190px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px 12px;
+            background: #f8faff;
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        td {
+            padding: 17px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 11px;
+            color: #475569;
+        }
+
+        .employee {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+            background: #eeedff;
+            color: #5145df;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .employee-name {
+            font-weight: 700;
+            color: #172554;
+        }
+
+        .subject {
+            font-weight: 600;
+            color: #172554;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .pending {
+            background: #fff5df;
+            color: #d97706;
+        }
+
+        .progress {
+            background: #eeedff;
+            color: #5145df;
+        }
+
+        .resolved {
+            background: #e8f9ee;
+            color: #16a34a;
+        }
+
+        .action-btn {
+            padding: 9px 13px;
+            border: none;
+            background: #eeedff;
+            color: #5145df;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            background: #5145df;
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0f172a99;
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-content {
+            width: 550px;
+            max-width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            padding: 28px;
+            border-radius: 17px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-header h3 {
+            color: #172554;
+            font-size: 18px;
+        }
+
+        .close-btn {
+            border: none;
+            background: #feecec;
+            color: #dc2626;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: #f8faff;
+            padding: 14px;
+            border-radius: 9px;
+        }
+
+        .info-box label {
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        .info-box p {
+            font-size: 12px;
+            color: #172554;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .description-box {
+            background: #f8faff;
+            padding: 17px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .description-box label {
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        .description-box p {
+            font-size: 12px;
+            color: #475569;
+            margin-top: 10px;
+            line-height: 1.8;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 9px;
+        }
+
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e5eaf3;
+            background: #f8faff;
+            border-radius: 9px;
+            outline: none;
+            font-size: 12px;
+            color: #334155;
+        }
+
+        .form-group textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #635bdb;
+        }
+
+        .solve-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #5145df, #7965ef);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .solve-btn:hover {
+            opacity: .9;
+        }
+
+        .previous-reply {
+            display: none;
+            background: #e8f9ee;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .previous-reply label {
+            font-size: 10px;
+            color: #15803d;
+            font-weight: 700;
+        }
+
+        .previous-reply p {
+            font-size: 12px;
+            color: #166534;
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+
+        @media(max-width:1100px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:850px) {
+            .sidebar {
+                width: 80px;
+                padding: 20px 9px;
+            }
+
+            .logo-section {
+                justify-content: center;
+                padding: 5px 0 25px;
+            }
+
+            .logo-text,
+            .menu-title,
+            .sidebar a span,
+            .user-info,
+            .sidebar-bottom a span {
+                display: none;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 14px 8px;
+            }
+
+            .sidebar a i {
+                font-size: 17px;
+            }
+
+            .sidebar a.active::before {
+                left: -9px;
+            }
+
+            .sidebar-user {
+                justify-content: center;
+                padding: 10px 0;
+            }
+
+            .main {
+                margin-left: 80px;
+                padding: 20px 13px;
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .header,
+            .content-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .filters {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+        }
+
+        @media(max-width:450px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fas fa-building"></i>
+            </div>
+            <div class="logo-text">
+                <h2>JOB STREE</h2>
+                <p>MANAGEMENT PORTAL</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="MangerHomePage">
+            <i class="fas fa-chart-pie"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="AddTask">
+            <i class="fas fa-plus-circle"></i>
+            <span>Add Task</span>
+        </a>
+
+        <a href="AssignTask">
+            <i class="fas fa-user-check"></i>
+            <span>Assign Task</span>
+        </a>
+
+        <a href="ViewComplaintReply" class="active">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>Complaint Management</span>
+        </a>
+
+        <a href="EmployeeRegistration">
+            <i class="fas fa-user-plus"></i>
+            <span>Employee Registration</span>
+        </a>
+
+        <a href="TaskStatus">
+            <i class="fas fa-chart-line"></i>
+            <span>Task Status & Reports</span>
+        </a>
+
+        <a href="ViewAttendance">
+            <i class="fas fa-calendar-check"></i>
+            <span>View Attendance</span>
+        </a>
+
+        <div class="menu-divider"></div>
+
+        <p class="menu-title">ACCOUNT SETTINGS</p>
+
+        <a href="ProfileUpdate">
+            <i class="fas fa-user-edit"></i>
+            <span>Update Profile</span>
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-user">
+                <div class="user-avatar">M</div>
+                <div class="user-info">
+                    <h4>Manager</h4>
+                    <p>Company Manager</p>
+                </div>
+            </div>
+
+            <a href="/" class="logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <div class="header">
+            <div>
+                <h2>Resolve Employee Complaints</h2>
+                <p>Review employee issues, provide solutions and send replies.</p>
+            </div>
+
+            <div class="manager-badge">
+                <i class="fa-solid fa-shield-halved"></i> Manager Panel
+            </div>
+        </div>
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <h3 id="totalCount">4</h3>
+                <p>Total Complaints</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <h3 id="pendingCount">2</h3>
+                <p>Awaiting Action</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-spinner"></i>
+                </div>
+                <h3 id="progressCount">1</h3>
+                <p>Being Investigated</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 id="resolvedCount">1</h3>
+                <p>Successfully Resolved</p>
+            </div>
+
+        </div>
+
+        <!-- COMPLAINT TABLE -->
+
+        <div class="content-card">
+
+            <div class="content-heading">
+                <div>
+                    <h3>Employee Complaints</h3>
+                    <p>Check employee problems and provide appropriate solutions.</p>
+                </div>
+
+                <div class="filters">
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search complaint...">
+                    </div>
+
+                    <select id="statusFilter">
+                        <option value="">All Complaints</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>EMPLOYEE</th>
+                            <th>COMPLAINT</th>
+                            <th>SUBMITTED DATE</th>
+                            <th>STATUS</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="complaintTable">
+
+                        {% for i in Complaint %}
+
+                        <tr data-status="Pending"
+                            data-description="I am unable to access my assigned tasks. Whenever I click on the task section, an error message appears. Please check this issue.">
+
+                            <td>
+                                <div class="employee">
+                                    <span class="employee-name">{{i.EmployeeID.Name}}</span>
+                                </div>
+                            </td>
+
+                            <td class="subject">{{i.Complaint}} </td>
+                            <td>{{i.Date}}</td>
+                            <td><span class="status pending">Pending</span></td>
+
+                            <td class="subject">{{i.Description}} </td>
+                        </tr>
+
+                         {% endfor %}   
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- VIEW AND SOLVE COMPLAINT MODAL -->
+
+    <div class="modal" id="complaintModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-headset"></i> Resolve Complaint</h3>
+
+                <button class="close-btn" onclick="closeModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- EMPLOYEE DETAILS -->
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <label>EMPLOYEE NAME</label>
+                    <p id="employeeName"></p>
+                </div>
+
+                <div class="info-box">
+                    <label>SUBMITTED DATE</label>
+                    <p id="complaintDate"></p>
+                </div>
+
+                <div class="info-box">
+                    <label>COMPLAINT SUBJECT</label>
+                    <p id="complaintSubject"></p>
+                </div>
+
+                <div class="info-box">
+                    <label>COMPLAINT STATUS</label>
+                    <p id="complaintStatus"></p>
+                </div>
+
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div class="description-box">
+                <label><i class="fa-solid fa-file-lines"></i> EMPLOYEE COMPLAINT DESCRIPTION</label>
+                <p id="complaintDescription"></p>
+            </div>
+
+            <!-- PREVIOUS SOLUTION -->
+
+            <div class="previous-reply" id="previousReply">
+                <label><i class="fa-solid fa-circle-check"></i> PREVIOUS MANAGER SOLUTION</label>
+                <p id="previousReplyText"></p>
+            </div>
+
+            <!-- MANAGER SOLUTION FORM -->
+
+            <form id="solutionForm">
+
+                <div class="form-group">
+                    <label>Manager Solution / Reply</label>
+
+                    <textarea id="managerReply" placeholder="Explain how you solved the employee's problem..."
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Complaint Status</label>
+
+                    <select id="newStatus" required>
+                        <option value="In Progress">In Progress - Working on the Issue</option>
+                        <option value="Resolved">Resolved - Problem Solved</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="solve-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Send Solution to Employee
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let selectedRow = null;
+
+        // OPEN COMPLAINT
+
+        function openComplaint(button) {
+
+            selectedRow = button.closest("tr");
+
+            document.getElementById("employeeName").textContent =
+                selectedRow.querySelector(".employee-name").textContent;
+
+            document.getElementById("complaintDate").textContent =
+                selectedRow.cells[2].textContent;
+
+            document.getElementById("complaintSubject").textContent =
+                selectedRow.querySelector(".subject").textContent;
+
+            document.getElementById("complaintStatus").textContent =
+                selectedRow.dataset.status;
+
+            document.getElementById("complaintDescription").textContent =
+                selectedRow.dataset.description;
+
+            // PREVIOUS REPLY
+
+            const previous = document.getElementById("previousReply");
+
+            if (selectedRow.dataset.reply) {
+
+                previous.style.display = "block";
+
+                document.getElementById("previousReplyText").textContent =
+                    selectedRow.dataset.reply;
+
+                document.getElementById("managerReply").value =
+                    selectedRow.dataset.reply;
+
+            } else {
+
+                previous.style.display = "none";
+
+                document.getElementById("managerReply").value = "";
+
+            }
+
+            document.getElementById("newStatus").value =
+                selectedRow.dataset.status === "Resolved" ?
+                    "Resolved" : "In Progress";
+
+            document.getElementById("complaintModal").style.display = "flex";
+
+        }
+
+        // SEND SOLUTION
+
+        document.getElementById("solutionForm").addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            if (!selectedRow) return;
+
+            const reply = document.getElementById("managerReply").value.trim();
+
+            const status = document.getElementById("newStatus").value;
+
+            if (reply === "") {
+                alert("Please enter the solution.");
+                return;
+            }
+
+            // SAVE MANAGER REPLY
+
+            selectedRow.dataset.reply = reply;
+
+            // UPDATE STATUS
+
+            selectedRow.dataset.status = status;
+
+            const badge = selectedRow.querySelector(".status");
+
+            badge.textContent = status;
+
+            badge.className = "status " +
+                (status === "Resolved" ? "resolved" : "progress");
+
+            updateStatistics();
+
+            closeModal();
+
+            applyFilters();
+
+            alert(
+                status === "Resolved"
+                    ? "Complaint successfully resolved! Solution sent to employee."
+                    : "Reply sent successfully! Complaint is now in progress."
+            );
+
+        });
+
+        // CLOSE MODAL
+
+        function closeModal() {
+
+            document.getElementById("complaintModal").style.display = "none";
+
+        }
+
+        // SEARCH
+
+        function applyFilters() {
+
+            const search = document.getElementById("searchInput").value.toLowerCase();
+
+            const status = document.getElementById("statusFilter").value;
+
+            document.querySelectorAll("#complaintTable tr").forEach(row => {
+
+                const text = row.textContent.toLowerCase();
+
+                const matchSearch = text.includes(search);
+
+                const matchStatus = !status || row.dataset.status === status;
+
+                row.style.display = matchSearch && matchStatus ? "" : "none";
+
+            });
+
+        }
+
+        document.getElementById("searchInput").addEventListener("input", applyFilters);
+
+        document.getElementById("statusFilter").addEventListener("change", applyFilters);
+
+        // UPDATE STATISTICS
+
+        function updateStatistics() {
+
+            const rows = [...document.querySelectorAll("#complaintTable tr")];
+
+            document.getElementById("totalCount").textContent = rows.length;
+
+            document.getElementById("pendingCount").textContent =
+                rows.filter(row => row.dataset.status === "Pending").length;
+
+            document.getElementById("progressCount").textContent =
+                rows.filter(row => row.dataset.status === "In Progress").length;
+
+            document.getElementById("resolvedCount").textContent =
+                rows.filter(row => row.dataset.status === "Resolved").length;
+
+        }
+
+        // CLICK OUTSIDE TO CLOSE
+
+        window.addEventListener("click", function (e) {
+
+            if (e.target.id === "complaintModal") {
+                closeModal();
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+```

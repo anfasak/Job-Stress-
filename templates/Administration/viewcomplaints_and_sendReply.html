@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobStress | View Complaints</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #E8EDF7;
+            color: #253858;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 230px;
+            background: linear-gradient(180deg, #253858, #354d78);
+            padding: 25px 18px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 10px 30px;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #6386e8, #9274dc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            color: #aab8d3;
+            letter-spacing: 1.5px;
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            color: #d2dced;
+            text-decoration: none;
+            font-size: 12px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.16);
+            color: white;
+        }
+
+        .sidebar-menu a.active {
+            border-left: 3px solid #8eabff;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px 35px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h2 {
+            font-size: 23px;
+            font-weight: 600;
+            color: #253858;
+        }
+
+        .page-heading p {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 5px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #526FCB, #725CC5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .profile-info h4 {
+            font-size: 12px;
+            color: #253858;
+        }
+
+        .profile-info p {
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* Statistics */
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: #F4F1FA;
+            padding: 20px;
+            border-radius: 13px;
+            border: 1px solid #D9DFEC;
+            box-shadow: 0 5px 18px rgba(37, 56, 88, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .blue {
+            background: #DCE6FC;
+        }
+
+        .green {
+            background: #DDF3E9;
+        }
+
+        .purple {
+            background: #EAE0FA;
+        }
+
+        .stat-info h3 {
+            font-size: 22px;
+            color: #253858;
+        }
+
+        .stat-info p {
+            font-size: 11px;
+            color: #8995aa;
+        }
+
+        /* Complaint Section */
+
+        .complaint-section {
+            background: #F4F1FA;
+            border: 1px solid #D9DFEC;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 5px 18px rgba(37, 56, 88, 0.04);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 15px;
+        }
+
+        .section-header h3 {
+            font-size: 16px;
+            color: #253858;
+        }
+
+        .section-header p {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 4px;
+        }
+
+        /* Search */
+
+        .search-box input {
+            width: 240px;
+            padding: 10px 13px;
+            border: 1px solid #D2DAE9;
+            border-radius: 7px;
+            outline: none;
+            background: white;
+            font-size: 11px;
+        }
+
+        .search-box input:focus {
+            border-color: #526FCB;
+        }
+
+        /* Table */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #E8EDF7;
+        }
+
+        th {
+            padding: 14px 12px;
+            text-align: left;
+            font-size: 11px;
+            color: #52617c;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #E4E8F0;
+            font-size: 11px;
+            color: #64728a;
+        }
+
+        tbody tr:hover {
+            background: #F0EFF8;
+        }
+
+        /* Complaint and Reply Text */
+
+        .complaint-text,
+        .reply-text {
+            min-width: 100px;
+            max-width: 230px;
+            white-space: normal;
+            line-height: 1.7;
+        }
+
+        .reply-text {
+            color: #526FCB;
+        }
+
+        /* Status */
+
+        .status {
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .pending {
+            background: #FFF0D6;
+            color: #C17A13;
+        }
+
+        .replied {
+            background: #DDF3E9;
+            color: #27835B;
+        }
+
+        /* Backend Reply Form */
+
+        .reply-form {
+            min-width: 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .reply-form textarea {
+            width: 100%;
+            min-height: 75px;
+            padding: 10px;
+            border: 1px solid #D2DAE9;
+            border-radius: 7px;
+            outline: none;
+            resize: vertical;
+            background: white;
+            font-size: 11px;
+        }
+
+        .reply-form textarea:focus {
+            border-color: #526FCB;
+        }
+
+        .reply-form button {
+            align-self: flex-start;
+            background: linear-gradient(135deg, #526FCB, #725CC5);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .reply-form button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(82, 111, 203, 0.25);
+        }
+
+        .no-complaints {
+            text-align: center;
+            padding: 25px;
+            color: #8995aa;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 900px) {
+
+            .sidebar {
+                width: 190px;
+            }
+
+            .main-content {
+                padding: 25px 20px;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .logo {
+                padding-bottom: 10px;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .sidebar-menu a {
+                margin: 0;
+                padding: 10px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-box,
+            .search-box input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">✦</div>
+                JobStress
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <div class="sidebar-menu">
+
+                <a href="AdminHome">
+                    ▦ Dashboard
+                </a>
+
+                <a href="ViewManager">
+                    👨‍💼 View Manager
+                </a>
+
+                <a href="ViewEmploye">
+                    👥 View Employee
+                </a>
+
+                <a href="ComplaintView" class="active">
+                    📩 View Complaint
+                </a>
+
+                <a href="ViewFeedback">
+                    ⭐ View Feedback
+                </a>
+
+                <p class="menu-title">ACCOUNT</p>
+
+                <a href="/">
+                    ↪ Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+            <!-- Header -->
+
+            <div class="topbar">
+
+                <div class="page-heading">
+                    <h2>View Complaints</h2>
+                    <p>View employee complaints and manage replies.</p>
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="profile-icon">A</div>
+
+                    <div class="profile-info">
+                        <h4>Administrator</h4>
+                        <p>Admin Panel</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Statistics -->
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">📩</div>
+
+                    <div class="stat-info">
+                        <h3 id="totalCount">{{ Complaint|length }}</h3>
+                        <p>Total Complaints</p>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">⌛</div>
+
+                    <div class="stat-info">
+                        <h3 id="pendingCount">-</h3>
+                        <p>Pending Complaints</p>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">✓</div>
+
+                    <div class="stat-info">
+                        <h3 id="repliedCount">-</h3>
+                        <p>Replied Complaints</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Complaint Details -->
+
+            <div class="complaint-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Complaint Details</h3>
+                        <p>List of employee complaints and admin replies</p>
+                    </div>
+
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search complaints..."
+                            onkeyup="searchComplaints()">
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table id="complaintTable">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>EMPLOYEE NAME</th>
+                                <th>COMPLAINT</th>
+                                <th>Description</th>
+                                <th>COMPLAINT DATE</th>
+                                <th>ADMIN REPLY</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for i in Complaint %}
+
+                            <tr>
+
+                                <td>{{ forloop.counter }}</td>
+
+                                <td>{{ i.EmployeeID.Name }}</td>
+
+                                <td class="complaint-text">
+                                    {{ i.Complaint }}
+                                </td>
+
+                                <td>{{i.Description}} </td>
+
+                                <td>{{ i.Date }}</td>
+
+                                <td class="reply-text">
+
+                                    {% if i.Reply %}
+                                    {{ i.Reply }}
+                                    {% else %}
+                                    <span>No reply yet</span>
+                                    {% endif %}
+
+                                </td>
+
+
+
+                                <td>
+
+                                    {% if i.Reply %}
+                                    <span class="status replied">Replied</span>
+                                    {% else %}
+                                    <span class="status pending">Pending</span>
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    <div class="reply-form">
+
+                                        <form action="SendReply/{{ i.id }}" method="post">
+
+                                            {% csrf_token %}
+
+                                            <textarea name="Reply" placeholder="Enter your reply to the employee..."
+                                                required>{% if i.Reply %}{{ i.Reply }}{% endif %}</textarea>
+
+                                            <button type="submit">
+                                                Send Reply
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="8" class="no-complaints">
+                                    No complaints found.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+
+            <div class="footer">
+                © 2026 JobStress. All rights reserved.
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        // Search Complaints
+
+        function searchComplaints() {
+
+            const input = document.getElementById("searchInput").value.toLowerCase();
+
+            const rows = document.querySelectorAll("#complaintTable tbody tr");
+
+            rows.forEach(row => {
+
+                const text = row.innerText.toLowerCase();
+
+                row.style.display = text.includes(input) ? "" : "none";
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

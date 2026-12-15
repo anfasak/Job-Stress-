@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobStress | View Employees</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #E8EDF7;
+            color: #253858;
+        }
+
+        /* Dashboard Layout */
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 230px;
+            background: linear-gradient(180deg, #253858, #354d78);
+            padding: 25px 18px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 10px 30px;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #6386e8, #9274dc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            color: #aab8d3;
+            letter-spacing: 1.5px;
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            color: #d2dced;
+            text-decoration: none;
+            font-size: 12px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.16);
+            color: white;
+        }
+
+        .sidebar-menu a.active {
+            border-left: 3px solid #8eabff;
+        }
+
+        /* Main Content */
+
+        .main-content {
+            flex: 1;
+            padding: 30px 35px;
+            min-width: 0;
+        }
+
+        /* Topbar */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h2 {
+            font-size: 23px;
+            font-weight: 600;
+            color: #253858;
+        }
+
+        .page-heading p {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 5px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #526FCB, #725CC5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .profile-info h4 {
+            font-size: 12px;
+            color: #253858;
+        }
+
+        .profile-info p {
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* Statistics */
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: #F4F1FA;
+            padding: 20px;
+            border-radius: 13px;
+            border: 1px solid #D9DFEC;
+            box-shadow: 0 5px 18px rgba(37, 56, 88, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .blue {
+            background: #DCE6FC;
+        }
+
+        .green {
+            background: #DDF3E9;
+        }
+
+        .purple {
+            background: #EAE0FA;
+        }
+
+        .stat-info h3 {
+            font-size: 22px;
+            color: #253858;
+        }
+
+        .stat-info p {
+            font-size: 11px;
+            color: #8995aa;
+        }
+
+        /* Employee Section */
+
+        .employee-section {
+            background: #F4F1FA;
+            border: 1px solid #D9DFEC;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 5px 18px rgba(37, 56, 88, 0.04);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 15px;
+        }
+
+        .section-header h3 {
+            font-size: 16px;
+            color: #253858;
+        }
+
+        .section-header p {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 4px;
+        }
+
+        /* Search */
+
+        .search-box input {
+            width: 240px;
+            padding: 10px 13px;
+            border: 1px solid #D2DAE9;
+            border-radius: 7px;
+            outline: none;
+            background: white;
+            font-size: 11px;
+        }
+
+        .search-box input:focus {
+            border-color: #526FCB;
+        }
+
+        /* Table */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #E8EDF7;
+        }
+
+        th {
+            padding: 14px 12px;
+            text-align: left;
+            font-size: 11px;
+            color: #52617c;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #E4E8F0;
+            font-size: 11px;
+            color: #64728a;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: #F0EFF8;
+        }
+
+        /* Status */
+
+        .status {
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .accepted {
+            background: #DDF3E9;
+            color: #27835B;
+        }
+
+        .rejected {
+            background: #FCE6E6;
+            color: #CF5555;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 900px) {
+
+            .sidebar {
+                width: 190px;
+            }
+
+            .main-content {
+                padding: 25px 20px;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .logo {
+                padding-bottom: 10px;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .sidebar-menu a {
+                margin: 0;
+                padding: 10px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-box,
+            .search-box input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">✦</div>
+                JobStress
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <div class="sidebar-menu">
+
+                <a href="AdminHome">
+                    ▦ Dashboard
+                </a>
+
+                <a href="ViewManager">
+                    👨‍💼 View Manager
+                </a>
+
+                <a href="ViewEmploye" class="active">
+                    👥 View Employee
+                </a>
+
+                <a href="ComplaintView">
+                    📩 View Complaint
+                </a>
+
+                <a href="ViewFeedback">
+                    ⭐ View Feedback
+                </a>
+
+                <p class="menu-title">ACCOUNT</p>
+
+                <a href="/">
+                    ↪ Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+            <!-- Header -->
+
+            <div class="topbar">
+
+                <div class="page-heading">
+                    <h2>View Employees</h2>
+                    <p>Manage and monitor registered employees.</p>
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="profile-icon">A</div>
+
+                    <div class="profile-info">
+                        <h4>Administrator</h4>
+                        <p>Admin Panel</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Statistics -->
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">👥</div>
+
+                    <div class="stat-info">
+                        <h3 id="totalCount">{{Employe|length }}</h3>
+                        <p>Total Employees</p>
+                    </div>
+
+                </div>
+
+               
+
+            </div>
+
+
+            <!-- Employee Details -->
+
+            <div class="employee-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Employee Details</h3>
+                        <p>List of all registered employees</p>
+                    </div>
+
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search employees..."
+                            onkeyup="searchEmployees()">
+                    </div>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table id="employeeTable">
+
+                    
+
+                            <tr>
+                                <th>ID</th>
+                                <th>NAME</th>
+                                <th>PHONE NUMBER</th>
+                                <th>EMAIL</th>
+                                <th>GENDER</th>
+                            </tr>
+
+                     
+                            {% for i in Employe %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{i.Name}}</td>
+                                <td>{{i.PhoneNumber}}</td>
+                                <td>{{i.Email}}</td>
+                                <td>{{i.Gender}}</td>
+                            </tr>
+
+                            {% endfor %}
+                        
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- Footer -->
+
+            <div class="footer">
+                © 2026 JobStress. All rights reserved.
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script>
+
+        // Search Employees
+
+        function searchEmployees() {
+
+            let input = document.getElementById("searchInput");
+            let filter = input.value.toLowerCase();
+
+            let table = document.getElementById("employeeTable");
+            let rows = table.getElementsByTagName("tbody")[0]
+                .getElementsByTagName("tr");
+
+            for (let i = 0; i < rows.length; i++) {
+
+                let text = rows[i].innerText.toLowerCase();
+
+                rows[i].style.display =
+                    text.includes(filter) ? "" : "none";
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

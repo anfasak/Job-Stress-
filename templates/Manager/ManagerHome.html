@@ -1,0 +1,850 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Job Stree | Manager Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #172554;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    width: 265px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(180deg, #101d38 0%, #172b4d 100%);
+    padding: 25px 16px 18px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    overflow-y: auto;
+    box-shadow: 5px 0 25px rgba(15, 23, 42, 0.08);
+}
+
+/* LOGO */
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 12px 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+    margin-bottom: 22px;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(59,130,246,0.3);
+}
+
+.logo-text h2 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: white;
+}
+
+.logo-text p {
+    font-size: 9px;
+    color: #94a3b8;
+    letter-spacing: 1.5px;
+    margin-top: 3px;
+}
+
+/* MENU TITLE */
+
+.menu-title {
+    color: #8192ad;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    padding: 10px 13px;
+    margin-bottom: 7px;
+}
+
+/* SIDEBAR LINKS */
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    color: #b8c6dc;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 9px;
+    margin-bottom: 5px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.sidebar a i {
+    width: 20px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.08);
+    color: white;
+    transform: translateX(3px);
+}
+
+.sidebar a.active {
+    background: linear-gradient(90deg, #2563eb, #3478ed);
+    color: white;
+    box-shadow: 0 5px 15px rgba(37,99,235,0.22);
+}
+
+.sidebar a.active::before {
+    content: "";
+    position: absolute;
+    left: -16px;
+    top: 8px;
+    height: 28px;
+    width: 3px;
+    background: #38bdf8;
+    border-radius: 0 5px 5px 0;
+}
+
+/* MENU DIVIDER */
+
+.menu-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 16px 8px;
+}
+
+/* SIDEBAR BOTTOM */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.09);
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 10px;
+    margin-bottom: 10px;
+}
+
+.user-avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.user-info h4 {
+    font-size: 11px;
+    color: white;
+}
+
+.user-info p {
+    font-size: 9px;
+    color: #94a3b8;
+    margin-top: 3px;
+}
+
+.sidebar-bottom a.logout {
+    color: #fca5a5;
+}
+
+.sidebar-bottom a.logout:hover {
+    background: rgba(239,68,68,0.12);
+    color: #fecaca;
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.main {
+    margin-left: 265px;
+    padding: 30px 35px;
+    min-height: 100vh;
+}
+
+/* TOPBAR */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 18px 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.topbar h2 {
+    font-size: 21px;
+    color: #172554;
+}
+
+.manager {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.manager img {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.manager h4 {
+    font-size: 13px;
+    color: #172554;
+}
+
+.manager p {
+    font-size: 11px;
+    color: #64748b;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    background: linear-gradient(120deg, #1e40af, #2563eb, #38bdf8);
+    padding: 32px;
+    border-radius: 15px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: #e0f2fe;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card p {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.card h2 {
+    font-size: 27px;
+    color: #172554;
+    margin-top: 18px;
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.green {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.orange {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+.purple {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+
+/* MANAGEMENT SECTION */
+
+.section {
+    margin-top: 35px;
+}
+
+.section h3 {
+    color: #172554;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+}
+
+.feature-left {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.feature-card h4 {
+    color: #172554;
+    font-size: 14px;
+}
+
+.feature-card p {
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.view-btn {
+    background: #2563eb;
+    color: white;
+    padding: 9px 17px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.view-btn:hover {
+    background: #1e40af;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width:850px) {
+
+    .sidebar {
+        width: 80px;
+        padding: 20px 9px;
+    }
+
+    .logo-section {
+        justify-content: center;
+        padding: 5px 0 25px;
+    }
+
+    .logo-text,
+    .menu-title,
+    .sidebar a span,
+    .user-info,
+    .sidebar-bottom a span {
+        display: none;
+    }
+
+    .sidebar a {
+        justify-content: center;
+        padding: 14px 8px;
+    }
+
+    .sidebar a i {
+        font-size: 17px;
+    }
+
+    .sidebar a.active::before {
+        left: -9px;
+    }
+
+    .sidebar-user {
+        justify-content: center;
+        padding: 10px 0;
+    }
+
+    .main {
+        margin-left: 80px;
+        padding: 20px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width:550px) {
+
+    .main {
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+
+    .welcome h2 {
+        font-size: 20px;
+    }
+
+    .feature-card {
+        padding: 18px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <!-- LOGO -->
+
+    <div class="logo-section">
+
+        <div class="logo-icon">
+            <i class="fas fa-building"></i>
+        </div>
+
+        <div class="logo-text">
+            <h2>JOB STREE</h2>
+            <p>MANAGEMENT PORTAL</p>
+        </div>
+
+    </div>
+
+    <!-- MAIN MENU -->
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="MangerHomePage" class="active">
+        <i class="fas fa-chart-pie"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="AddTask">
+        <i class="fas fa-plus-circle"></i>
+        <span>Add Task</span>
+    </a>
+
+    <a href="AssignTask">
+        <i class="fas fa-user-check"></i>
+        <span>Assign Task</span>
+    </a>
+
+    <a href="ViewComplaintReply">
+        <i class="fas fa-exclamation-circle"></i>
+        <span>Complaint Management</span>
+    </a>
+
+    <a href="EmployeeRegistration">
+        <i class="fas fa-user-plus"></i>
+        <span>Employee Registration</span>
+    </a>
+
+    <a href="TaskStatus">
+        <i class="fas fa-chart-line"></i>
+        <span>Task Status & Reports</span>
+    </a>
+
+    <a href="ViewAttendance">
+        <i class="fas fa-calendar-check"></i>
+        <span>View Attendance</span>
+    </a>
+
+    <div class="menu-divider"></div>
+
+    <!-- ACCOUNT MENU -->
+
+    <p class="menu-title">ACCOUNT SETTINGS</p>
+
+    <a href="ProfileUpdate">
+        <i class="fas fa-user-edit"></i>
+        <span>Update Profile</span>
+    </a>
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <div class="sidebar-user">
+
+            <div class="user-avatar">
+                M
+            </div>
+
+            <div class="user-info">
+                <h4>Manager</h4>
+                <p>Company Manager</p>
+            </div>
+
+        </div>
+
+        <a href="/" class="logout">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<div class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <h2>Manager Dashboard</h2>
+
+        <div class="manager">
+
+            <img src="https://i.pravatar.cc/100?img=12">
+
+            <div>
+                <h4>Manager Name</h4>
+                <p>Company Manager</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <h2>Welcome Back, Manager!</h2>
+
+        <p>
+            Manage your employees, assign tasks, monitor progress
+            and handle employee complaints efficiently.
+        </p>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="card">
+
+            <div class="card-top">
+
+                <p>Total Employees</p>
+
+                <div class="icon blue">
+                    <i class="fas fa-users"></i>
+                </div>
+
+            </div>
+
+            <h2>35</h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-top">
+
+                <p>Total Tasks</p>
+
+                <div class="icon green">
+                    <i class="fas fa-tasks"></i>
+                </div>
+
+            </div>
+
+            <h2>48</h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-top">
+
+                <p>Pending Tasks</p>
+
+                <div class="icon orange">
+                    <i class="fas fa-clock"></i>
+                </div>
+
+            </div>
+
+            <h2>12</h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-top">
+
+                <p>Complaints</p>
+
+                <div class="icon purple">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+
+            </div>
+
+            <h2>06</h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- MANAGER SERVICES -->
+
+    <div class="section">
+
+        <h3>Management Services</h3>
+
+        <div class="features">
+
+
+            <!-- ADD TASK -->
+
+            <div class="feature-card">
+
+                <div class="feature-left">
+
+                    <div class="icon blue">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+
+                    <div>
+                        <h4>Add Task</h4>
+                        <p>Create and assign tasks to employees</p>
+                    </div>
+
+                </div>
+
+                <a href="AddTask" class="view-btn">Open</a>
+
+            </div>
+
+
+            <!-- COMPLAINT -->
+
+            <div class="feature-card">
+
+                <div class="feature-left">
+
+                    <div class="icon orange">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+
+                    <div>
+                        <h4>Complaint Management</h4>
+                        <p>View employee complaints and send replies</p>
+                    </div>
+
+                </div>
+
+                <a href="ViewComplaintReply" class="view-btn">Open</a>
+
+            </div>
+
+
+            <!-- EMPLOYEE REGISTRATION -->
+
+            <div class="feature-card">
+
+                <div class="feature-left">
+
+                    <div class="icon green">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+
+                    <div>
+                        <h4>Employee Registration</h4>
+                        <p>Register new employees and create login details</p>
+                    </div>
+
+                </div>
+
+                <a href="EmployeeRegistration" class="view-btn">Open</a>
+
+            </div>
+
+
+            <!-- TASK STATUS -->
+
+            <div class="feature-card">
+
+                <div class="feature-left">
+
+                    <div class="icon purple">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+
+                    <div>
+                        <h4>Task Status & Reports</h4>
+                        <p>Monitor employee task progress and reports</p>
+                    </div>
+
+                </div>
+
+                <a href="TaskStatus" class="view-btn">Open</a>
+
+            </div>
+
+
+            <!-- ATTENDANCE -->
+
+            <div class="feature-card">
+
+                <div class="feature-left">
+
+                    <div class="icon blue">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+
+                    <div>
+                        <h4>View Attendance</h4>
+                        <p>Monitor employee daily attendance records</p>
+                    </div>
+
+                </div>
+
+                <a href="ViewAttendance" class="view-btn">Open</a>
+
+            </div>
+
+
+            <!-- UPDATE PROFILE -->
+
+            <div class="feature-card">
+
+                <div class="feature-left">
+
+                    <div class="icon green">
+                        <i class="fas fa-user-edit"></i>
+                    </div>
+
+                    <div>
+                        <h4>Update Profile</h4>
+                        <p>View and update your personal information</p>
+                    </div>
+
+                </div>
+
+                <a href="ProfileUpdate" class="view-btn">Open</a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```

@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobStress | View Tasks</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #E8EDF7;
+            color: #253858;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 230px;
+            background: linear-gradient(180deg, #253858, #354d78);
+            padding: 25px 18px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 10px 30px;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #6386e8, #9274dc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            color: #aab8d3;
+            letter-spacing: 1.5px;
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            color: #d2dced;
+            text-decoration: none;
+            font-size: 12px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.16);
+            color: white;
+        }
+
+        .sidebar-menu a.active {
+            border-left: 3px solid #8eabff;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            padding: 30px 35px;
+            min-width: 0;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h2 {
+            font-size: 23px;
+            font-weight: 600;
+            color: #253858;
+        }
+
+        .page-heading p {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 5px;
+        }
+
+        .employee-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #526FCB, #725CC5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .profile-info h4 {
+            font-size: 12px;
+            color: #253858;
+        }
+
+        .profile-info p {
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* STATISTICS */
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: #F4F1FA;
+            padding: 20px;
+            border-radius: 13px;
+            border: 1px solid #D9DFEC;
+            box-shadow: 0 5px 18px rgba(37, 56, 88, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .blue {
+            background: #DCE6FC;
+        }
+
+        .green {
+            background: #DDF3E9;
+        }
+
+        .purple {
+            background: #EAE0FA;
+        }
+
+        .stat-info h3 {
+            font-size: 22px;
+            color: #253858;
+        }
+
+        .stat-info p {
+            font-size: 11px;
+            color: #8995aa;
+        }
+
+        /* TASK SECTION */
+
+        .task-section {
+            background: #F4F1FA;
+            border: 1px solid #D9DFEC;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 5px 18px rgba(37, 56, 88, 0.04);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 15px;
+        }
+
+        .section-header h3 {
+            font-size: 16px;
+            color: #253858;
+        }
+
+        .section-header p {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 4px;
+        }
+
+        /* SEARCH AND FILTER */
+
+        .filters {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input,
+        .status-filter {
+            padding: 10px 13px;
+            border: 1px solid #D2DAE9;
+            border-radius: 7px;
+            outline: none;
+            background: white;
+            font-size: 11px;
+        }
+
+        .search-box input {
+            width: 220px;
+        }
+
+        .status-filter {
+            cursor: pointer;
+        }
+
+        .search-box input:focus,
+        .status-filter:focus {
+            border-color: #526FCB;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #E8EDF7;
+        }
+
+        th {
+            padding: 14px 12px;
+            text-align: left;
+            font-size: 11px;
+            color: #52617c;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #E4E8F0;
+            font-size: 11px;
+            color: #64728a;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: #F0EFF8;
+        }
+
+        .description {
+            max-width: 220px;
+            min-width: 180px;
+            white-space: normal;
+            line-height: 1.7;
+        }
+
+        /* PRIORITY */
+
+        .priority {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .high {
+            background: #FCE6E6;
+            color: #CF5555;
+        }
+
+        .medium {
+            background: #FFF0D6;
+            color: #C17A13;
+        }
+
+        .low {
+            background: #DDF3E9;
+            color: #27835B;
+        }
+
+        /* STATUS */
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .pending {
+            background: #FFF0D6;
+            color: #C17A13;
+        }
+
+        .inprogress {
+            background: #DCE6FC;
+            color: #526FCB;
+        }
+
+        .completed {
+            background: #DDF3E9;
+            color: #27835B;
+        }
+
+        /* VIEW BUTTON */
+
+        .view-btn {
+            background: linear-gradient(135deg, #526FCB, #725CC5);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .view-btn:hover {
+            opacity: 0.85;
+        }
+
+        /* TASK DETAILS MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(37, 56, 88, 0.5);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: #F4F1FA;
+            width: 450px;
+            max-width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(37, 56, 88, 0.2);
+        }
+
+        .modal-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .modal-heading h3 {
+            font-size: 17px;
+            color: #253858;
+        }
+
+        .modal-subtitle {
+            font-size: 11px;
+            color: #8995aa;
+            margin-top: 5px;
+        }
+
+        .close-icon {
+            border: none;
+            background: #E8EDF7;
+            color: #253858;
+            font-size: 23px;
+            width: 32px;
+            height: 32px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .detail-box {
+            background: white;
+            border: 1px solid #D9DFEC;
+            padding: 13px;
+            border-radius: 9px;
+            margin-bottom: 12px;
+        }
+
+        .detail-box p {
+            font-size: 10px;
+            color: #8995aa;
+            margin-bottom: 5px;
+        }
+
+        .detail-box span {
+            font-size: 12px;
+            color: #253858;
+            font-weight: 500;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .status-update-box {
+            background: #E8EDF7;
+            padding: 16px;
+            border-radius: 10px;
+            margin-top: 18px;
+        }
+
+        .status-update-box label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #253858;
+            margin-bottom: 9px;
+        }
+
+        .status-update-box select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #D2DAE9;
+            border-radius: 7px;
+            background: white;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .update-btn {
+            width: 100%;
+            padding: 11px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 7px;
+            background: linear-gradient(135deg, #526FCB, #725CC5);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .update-btn:hover {
+            opacity: 0.9;
+        }
+
+        #updateMessage {
+            font-size: 11px;
+            color: #27835B;
+            margin: 9px 0 0;
+            display: none;
+        }
+
+        .modal-close {
+            display: block;
+            margin: 20px 0 0 auto;
+            padding: 9px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #526FCB;
+            color: white;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 10px;
+            color: #8995aa;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .main-content {
+                padding: 25px 20px;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .logo {
+                padding-bottom: 10px;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .sidebar-menu a {
+                margin: 0;
+                padding: 10px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filters {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .search-box input,
+            .status-filter {
+                width: 100%;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .detail-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">✦</div>
+                JobStress
+            </div>
+
+            <p class="menu-title">EMPLOYEE MENU</p>
+
+            <div class="sidebar-menu">
+
+                <a href="EmployeeHomepage">
+                    ▦ <span>Dashboard</span>
+                </a>
+
+                <a href="ViewTask" class="active">
+                    📋 <span>View Tasks</span>
+                </a>
+
+                <a href="MarkAttendence">
+                    ✅ <span>Mark Attendance</span>
+                </a>
+
+                <a href="TaskIssueReport">
+                    📊 <span>Report Task Issue</span>
+                </a>
+
+                <a href="SendComplaint">
+                    📩 <span>Submit Complaint</span>
+                </a>
+
+                <a href="SendFeedback">
+                    ⭐ <span>Feedback & Rating</span>
+                </a>
+
+                <a href="/">
+                    ↪ <span>Logout</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <div class="topbar">
+
+                <div class="page-heading">
+                    <h2>My Tasks</h2>
+                    <p>View the tasks assigned to you by your manager.</p>
+                </div>
+
+                <div class="employee-profile">
+                    <div class="profile-icon">E</div>
+
+                    <div class="profile-info">
+                        <h4>Employee Name</h4>
+                        <p>Employee Panel</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">📋</div>
+                    <div class="stat-info">
+                        <h3 id="totalCount">0</h3>
+                        <p>Total Tasks</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">⌛</div>
+                    <div class="stat-info">
+                        <h3 id="pendingCount">0</h3>
+                        <p>Pending Tasks</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div class="stat-info">
+                        <h3 id="completedCount">0</h3>
+                        <p>Completed Tasks</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TASK SECTION -->
+            <div class="task-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>My Assigned Tasks</h3>
+                        <p>Tasks assigned specifically to your account</p>
+                    </div>
+
+                    <div class="filters">
+
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search tasks..." onkeyup="filterTasks()">
+                        </div>
+
+                        <select class="status-filter" id="statusFilter" onchange="filterTasks()">
+
+                            <option value="">All Status</option>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- TASK TABLE -->
+                <div class="table-container">
+
+                    <table id="taskTable">
+
+
+                        <tr>
+                            <th>ID</th>
+                            <td>employee</td>
+                            <th>description</th>
+                            <th>Date</th>
+                            <th>status</th>
+
+                        </tr>
+
+                        {% for i in Task %}
+
+                        <tr>
+                            <td>{{ forloop.counter }} </td>
+                            <td>{{i.EmployeeID.Name}}</td>
+                            <td>{{i.TASKID.Description}}</td>
+                            <td>{{i.Date}}</td>
+                            <td>{{i.STATUSID.Status}}</td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="footer">
+                © 2026 JobStress. All rights reserved.
+            </div>
+
+        </main>
+    </div>
+
+    <!-- TASK DETAILS MODAL -->
+    <div class="modal" id="taskModal">
+
+        <div class="modal-content">
+
+            <div class="modal-heading">
+                <div>
+                    <h3>Task Details</h3>
+                    <p class="modal-subtitle">
+                        View and update your assigned task
+                    </p>
+                </div>
+
+                <button class="close-icon" type="button" onclick="closeTask()" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="detail-box">
+                <p><strong>Task Name</strong></p>
+                <span id="modalTask"></span>
+            </div>
+
+            <div class="detail-box">
+                <p><strong>Description</strong></p>
+                <span id="modalDescription"></span>
+            </div>
+
+            <div class="detail-row">
+
+                <div class="detail-box">
+                    <p><strong>Date</strong></p>
+                    <span id="modalDate"></span>
+                </div>
+
+                <div class="detail-box">
+                    <p><strong>Time</strong></p>
+                    <span id="modalTime"></span>
+                </div>
+
+            </div>
+
+            <div class="detail-box">
+                <p><strong>Priority</strong></p>
+                <span id="modalPriority"></span>
+            </div>
+
+            <!-- UPDATE STATUS -->
+            <div class="status-update-box">
+
+                <label for="updateStatus">Update Task Status</label>
+
+
+                <button class="update-btn" type="button" onclick="updateTaskStatus()">
+                    ✓ Update Status
+                </button>
+
+                <p id="updateMessage" role="status" aria-live="polite"></p>
+
+            </div>
+
+            <button class="modal-close" type="button" onclick="closeTask()">
+                Close
+            </button>
+
+        </div>
+    </div>
+<script>
+
+    let selectedTaskRow = null;
+
+    // OPEN TASK DETAILS
+
+    function viewTask(button) {
+
+        selectedTaskRow = button.closest("tr");
+
+        const cells = selectedTaskRow.querySelectorAll("td");
+
+        document.getElementById("modalTask").textContent =
+            cells[1].textContent.trim();
+
+        document.getElementById("modalDescription").textContent =
+            cells[2].textContent.trim();
+
+        document.getElementById("modalDate").textContent =
+            cells[3].textContent.trim();
+
+        document.getElementById("modalTime").textContent =
+            cells[4].textContent.trim();
+
+        document.getElementById("modalPriority").textContent =
+            cells[5].textContent.trim();
+
+        const statusElement = cells[6].querySelector(".status");
+
+        const currentStatus = statusElement ?
+            statusElement.textContent.trim() : "Pending";
+
+        document.getElementById("updateStatus").value = currentStatus;
+
+        document.getElementById("updateMessage").style.display = "none";
+
+        document.getElementById("taskModal").style.display = "flex";
+
+    }
+
+
+    // UPDATE TASK STATUS
+
+    function updateTaskStatus() {
+
+        if (!selectedTaskRow) {
+            return;
+        }
+
+        const newStatus =
+            document.getElementById("updateStatus").value;
+
+        if (!newStatus) {
+            alert("Please select a status");
+            return;
+        }
+
+        const statusCell =
+            selectedTaskRow.querySelectorAll("td")[6];
+
+        const statusClasses = {
+            "Pending": "pending",
+            "In Progress": "inprogress",
+            "Completed": "completed"
+        };
+
+        statusCell.innerHTML =
+            `<span class="status ${statusClasses[newStatus]}">${newStatus}</span>`;
+
+        const message = document.getElementById("updateMessage");
+
+        message.textContent = "Task status updated successfully!";
+        message.style.display = "block";
+
+        updateTaskCounts();
+
+        filterTasks();
+
+    }
+
+
+    // UPDATE DASHBOARD COUNTS
+
+    function updateTaskCounts() {
+
+        const rows = document.querySelectorAll("#taskTable tbody tr");
+
+        let pending = 0;
+        let completed = 0;
+
+        rows.forEach(row => {
+
+            const statusElement = row.querySelector(".status");
+
+            if (!statusElement) return;
+
+            const status = statusElement.textContent.trim();
+
+            if (status === "Pending") {
+                pending++;
+            }
+
+            if (status === "Completed") {
+                completed++;
+            }
+
+        });
+
+        document.getElementById("totalCount").textContent =
+            rows.length;
+
+        document.getElementById("pendingCount").textContent =
+            pending;
+
+        document.getElementById("completedCount").textContent =
+            completed;
+
+    }
+
+
+    // CLOSE MODAL
+
+    function closeTask() {
+
+        document.getElementById("taskModal").style.display = "none";
+
+        selectedTaskRow = null;
+
+    }
+
+
+    // SEARCH AND FILTER TASKS
+
+    function filterTasks() {
+
+        const search =
+            document.getElementById("searchInput").value.toLowerCase();
+
+        const selectedStatus =
+            document.getElementById("statusFilter").value;
+
+        const rows = document.querySelectorAll("#taskTable tbody tr");
+
+        rows.forEach(row => {
+
+            const text = row.innerText.toLowerCase();
+
+            const statusElement = row.querySelector(".status");
+
+            const taskStatus = statusElement ?
+                statusElement.textContent.trim() : "";
+
+            const matchesSearch = text.includes(search);
+
+            const matchesStatus =
+                selectedStatus === "" || taskStatus === selectedStatus;
+
+            row.style.display =
+                matchesSearch && matchesStatus ? "" : "none";
+
+        });
+
+    }
+
+
+    // CLOSE MODAL WHEN CLICKING OUTSIDE
+
+    window.addEventListener("click", function(event) {
+
+        const modal = document.getElementById("taskModal");
+
+        if (event.target === modal) {
+            closeTask();
+        }
+
+    });
+
+
+    // INITIAL COUNTS
+
+    updateTaskCounts();
+
+</script>
+</body>
+
+</html>
